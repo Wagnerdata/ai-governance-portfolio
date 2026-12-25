@@ -1,0 +1,12 @@
+# Local Claude Code settings (not versioned; .claude/settings.json IS versioned)
+.claude/settings.local.json
+
+# Secrets
+.env
+.env.*
+
+# Python
+__pycache__/
+
+# Private working notes
+PROMPT.md
