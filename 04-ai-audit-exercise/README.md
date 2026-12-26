@@ -7,7 +7,8 @@ Last updated: 2026-12-26
 Audit of the fictitious employer's AI management system for the use of TalentFlow ([`03-hr-screening-agent/`](../03-hr-screening-agent/)), against ISO/IEC 42001 and AI Act Art. 26. Evidence will be synthetic. No ISO text quoted.
 
 - [Audit programme](audit-programme.md) — draft v0.1 (objectives, scope, criteria, three-year cycle, methods, programme risks)
+- [Stage-2 audit plan](audit-plan-stage2.md) — draft v0.1 (agenda, sampling, evidence request list, finding grades)
 
-Status: in progress (stage-2 audit plan next)
+Status: in progress (audit checklists next)
 
 Technical interpretation, not legal advice.
