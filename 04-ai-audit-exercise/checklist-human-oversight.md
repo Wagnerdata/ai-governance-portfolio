@@ -1,0 +1,33 @@
+# Audit checklist — human oversight procedure
+
+Last updated: 2026-12-26
+
+**Training exercise on a fictitious organisation. Not an independent audit: the author also wrote the audited AI management system (folder 03). No certification is claimed.**
+
+**Status:** draft v0.1 · **Owner:** Wagner Campos
+**Nature of this document:** technical interpretation, not legal advice. No ISO/IEC 42001 or audit-guidance text is quoted. This checklist contains no findings: the last column says what *would* be a finding if the evidence showed it.
+
+Audited document: [`human-oversight-procedure.md`](../03-hr-screening-agent/human-oversight-procedure.md) v0.1. Evidence IDs E-01–E-18, grades and the B19 rule are from the [stage-2 audit plan](audit-plan-stage2.md); new evidence is numbered N-01 onwards. All AI Act references are to the consolidated version of 27/07/2026 (`AIA-CONS`), with the status given in [`hr-screening-agent.md`](../03-hr-screening-agent/hr-screening-agent.md) §7.
+
+**Source:** `author` = question drafted by the author before this checklist was written; `added` = question added to complete it (at most three).
+
+---
+
+| # | Source | Criterion (status) | Question | Evidence | Technique | Possible finding |
+|---|---|---|---|---|---|---|
+| Q1 | author | Procedure §2, step 2; [`ai-policy.md`](../03-hr-screening-agent/ai-policy.md) P-09; Art. 26(2) (`AIA-CONS`); Art. 14(4)(d) ⚠️ TO VERIFY | Are the time and the sequence of each interaction compatible with the recruiter having read the reason codes before deciding? In the sampled records, do decision changes correlate with the reason codes that were present? | E-01 (sealed events), E-06 (reason codes and justifications); **N-01:** ATS / TalentFlow access logs to the reason-code screens for the sampled shortlists, because the kernel records approvals and overrides, not screen views | Sampling (fast-decision and stratified samples, plan §4); re-performance (time to decision from E-01); observation of the live shortlist review | Decisions taken with no access to the reason codes, or too fast to read them: nonconformity against step 2 / P-09, graded by extent. Against Art. 14(4)(d): observation only until B19 |
+| Q2 | author | Procedure §3.4; P-10; [`risk-register-soa.md`](../03-hr-screening-agent/risk-register-soa.md) B.3 (compensating control for R02) | Was the monthly second-reviewer sample really performed? How was it selected (random and reproducible)? What happened to what it found? | E-04 (sample lists and results), with preference for the records sealed in AuraComply (hash and date) over file metadata; **N-02:** file dates and authorship, access traces to the sampled files, comments linked to application IDs, closure records of the disagreements found; **N-03:** the selection method and seed, so the sample can be re-drawn | Document review; re-performance (re-draw the sample; check the seals against the chain); interview with the second reviewer | Sample not performed, not reproducible, or findings not closed: nonconformity against P-10 and B.3; because R02 is high, possibly major |
+| Q3 | author | P-05, P-09; procedure §3, common definitions (aggregated only; never used to evaluate recruiters) | Are the oversight metrics, or the raw events behind them, used to evaluate individual recruiters? | **N-04:** performance-review templates; distribution list of the metric reports; list of who can access the raw export; any script or query that groups by `approver_ref` or by person. Plus E-03 (calculation) | Confidential interviews, cross-checked: HR, management, recruiters; document review | Any per-person use: nonconformity against P-05 |
+| Q4 | author | Procedure §3, minimum aggregation size (30 decisions, 5 recruiters, illustrative); P-09 | **Design:** is the minimum aggregation rule documented and built into the calculation? **Operation:** were months below the minimum merged into the next one and not published on their own? | E-03 (calculation with version and hash; monthly reports); **N-05:** monthly decision and recruiter counts behind each report | Document review (design); re-performance on E-01 (operation) | Rule missing from the calculation (design) or a below-minimum month published (operation): nonconformity against procedure §3 |
+| Q5 | author (suggested addition) | Procedure §1, competence and training; P-09, P-22; Art. 26(2) (`AIA-CONS`); Art. 4(1) (`AIA-CONS`) | Was automation-bias training given to each recruiter **before** they were assigned to oversight, and again on each new TalentFlow version? | E-07 (assignments and training records); E-14 (deployment approvals, for version dates) | Document review (training dates vs assignment and version dates); interview with recruiters | Recruiter assigned before training: nonconformity against procedure §1 and P-09 |
+| A1 | added | Procedure §2, steps 4–5; P-04; GDPR Art. 22 (`GDPR`) | Does every change or rejection carry a reason code? Did any candidate receive a rejection or status message with no recruiter decision? | E-01, E-05 (ATS list for completeness), E-06 | Sampling (overrides and rejections; all open `trace_id`s, plan §4); re-performance (match E-05 against E-01) | Rejection without a recruiter decision: nonconformity against P-04 and GDPR Art. 22, likely major. Missing reason codes: nonconformity against step 4 |
+| A2 | added | Procedure §3 (calculation versioned and sealed; recomputable); A.9.3 | Do the metrics recomputed from the export match the monthly reports, both with the employer's calculation and independently from the definitions? | E-01, E-02 (chain verification), E-03 | Re-performance (technical expert, plan §3, day 2) | Figures that cannot be reproduced: nonconformity against procedure §3 |
+| A3 | added | Procedure §2, step 7; P-11; ORG.3; Art. 14(4)(e) (`AIA-CONS`) | Was the stop function tested before go-live and periodically, and are halts and suspensions recorded through the incident procedure? | E-15 (incident register, halt tests, suspensions) | Document review; observation of a halt test, if one can be arranged | No test, or a halt not recorded: nonconformity against P-11 / ORG.3 |
+
+**New evidence to add to the request list:** N-01 access logs to the reason-code screens; N-02 cross-evidence for the monthly sample; N-03 sample selection method and seed; N-04 documents on the use of the metrics; N-05 monthly counts behind each report. Access logs (N-01) are personal data of recruiters: in this exercise they are synthetic; in a real audit their use is limited to testing the process, and no result is attributed to an individual (plan §7).
+
+---
+
+## Change log
+
+- v0.1 (2026-12-26, T5.3e): first draft — five author questions (Q1–Q5), three added (A1–A3), new evidence N-01–N-05.

@@ -8,6 +8,7 @@ Audit of the fictitious employer's AI management system for the use of TalentFlo
 
 - [Audit programme](audit-programme.md) — draft v0.1 (objectives, scope, criteria, three-year cycle, methods, programme risks)
 - [Stage-2 audit plan](audit-plan-stage2.md) — draft v0.1 (agenda, sampling, evidence request list, finding grades)
+- [Audit checklist: human oversight](checklist-human-oversight.md) — draft v0.1 (T5.3e; checklists for the other four documents pending)
 
 Status: in progress (audit checklists next)
 
