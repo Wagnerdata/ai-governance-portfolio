@@ -1,9 +1,10 @@
 # 03 – HR screening agent
 
-Last updated: 2026-11-13
+Last updated: 2026-12-26
 
 Fictitious case study: an HR screening agent from a fictitious vendor, "TalentFlow". No real company or data.
 
-- [HR screening agent](hr-screening-agent.md) — draft imported
+- [HR screening agent](hr-screening-agent.md) — draft v0.3 (sources checked; folder-02 lessons and kernel v0.6.0 facts applied)
+- [AI risk register and Statement of Applicability](risk-register-soa.md) — draft v0.1 (deployer; 13 risks, 38 Annex A controls)
 
-Status: in progress (source verification next)
+Status: in progress (impact assessment next)
