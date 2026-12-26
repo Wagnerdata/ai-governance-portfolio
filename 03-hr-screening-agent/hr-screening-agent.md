@@ -1,13 +1,15 @@
 # Use case: an agentic candidate-screening system — what the EU AI Act asks for, and what AuraComply can evidence
 
-Last updated: 2026-11-13
+Last updated: 2026-12-26
 
 **Fictitious case:** TalentFlow, its system and the scenario below are invented for illustration.
 
-**Status:** draft v0.1 · **Date of source check:** 2026-10-20 · **Owner:** Wagner Campos
+**Status:** draft v0.2 · **Date of source check:** 2026-12-26 (status of each claim in §7) · **Owner:** Wagner Campos
 **Nature of this document:** technical interpretation, not legal advice. AuraComply is not certified against any framework, and using it does not make an organisation compliant.
 
 **Why this document exists:** AuraComply's reference case is energy (`docs/use-cases/energy-nis2.md`). The kernel itself is sector-agnostic. This note applies it to a second, very different domain — HR — to show that the same evidence layer serves any high-risk AI use, and to work through the AI Act obligations that apply to employment.
+
+All AI Act references are to the consolidated version of 27/07/2026 (`AIA-CONS`), as amended by Reg. (EU) 2026/1744 (`OMNIBUS`).
 
 ---
 
@@ -23,7 +25,7 @@ Last updated: 2026-11-13
 Roles under the AI Act:
 - **TalentFlow = provider** (develops the system and places it on the market under its name).
 - **The employer = deployer** (uses it under its authority).
-- If an employer substantially modifies the system or puts its own name on it, it can become a provider (Art. 25). `todo-verify` against the case facts if this is ever used for a real client.
+- An employer becomes a provider if it puts its name or trademark on the system, makes a substantial modification that keeps it high-risk, or changes its intended purpose so that it becomes high-risk (Art. 25(1)) ⚠️ TO VERIFY. Whether this happens depends on the contract and the customisation; it is escalated to Legal (§6).
 
 ---
 
@@ -31,13 +33,15 @@ Roles under the AI Act:
 
 | Question | Answer | Basis |
 |---|---|---|
-| Is any practice prohibited? | Not as designed. **But:** inferring candidates' or employees' emotions (e.g. from video interviews) is prohibited in the workplace, except for medical or safety reasons. The design must exclude it. | Art. 5(1)(f), applicable since 2 February 2025 |
-| Is it high-risk? | **Yes.** AI systems intended to be used for recruitment or selection — in particular to analyse and filter applications and to evaluate candidates — are listed. | **Annex III, point 4(a)**; Art. 6(2) |
-| Can the provider use the "no significant risk" derogation? | **No.** An Annex III system is always high-risk when it profiles natural persons, and ranking candidates on their CV data is profiling. | Art. 6(3), last subparagraph |
-| Transparency to candidates who chat with the agent? | Yes: people must be told they are interacting with an AI system unless it is obvious. | Art. 50(1), applicable since 2 August 2026 |
-| When do the high-risk obligations apply? | **2 December 2027** for Annex III systems (postponed from 2 August 2026 by the Digital Omnibus on AI, Reg. (EU) 2026/1744). | Reg. 2026/1744 |
+| Is any practice prohibited? | Not as designed. **But:** AI systems that infer emotions of a natural person in the workplace are prohibited, except for medical or safety reasons. Whether "workplace" also covers job candidates (e.g. video interviews) is ⚠️ TO VERIFY; the design excludes emotion inference either way. | Art. 5(1)(f) ⚠️ TO VERIFY; applicable since 2 February 2025 (Art. 113(a)) ⚠️ TO VERIFY |
+| Is it high-risk? | **Yes.** AI systems intended to be used for recruitment or selection — in particular to place targeted job advertisements, to analyse and filter applications and to evaluate candidates — are listed. | **Annex III, point 4(a)**; Art. 6(2) ⚠️ TO VERIFY |
+| Can the provider use the "no significant risk" derogation? | **No.** An Annex III system is always high-risk when it performs profiling of natural persons (`AIA-CONS`, Art. 6(3), last subparagraph, unchanged by Reg. (EU) 2026/1744). Ranking candidates on their CV data evaluates personal aspects such as performance at work, which is profiling as defined in GDPR Art. 4(4) (`GDPR`; AI Act Art. 3(52) refers to it ⚠️ TO VERIFY). Treating the ranking as profiling is the author's interpretation. | Art. 6(3), last subparagraph |
+| Transparency to candidates who chat with the agent? | Yes. The provider must design the system so that people are informed they are interacting with an AI system, unless this is obvious to a reasonably well-informed, observant and circumspect person in the context of use. | Art. 50(1) ⚠️ TO VERIFY; applicable since 2 August 2026 (Art. 113 ⚠️ TO VERIFY; `HOUTHOFF`, secondary source) |
+| When do the high-risk obligations apply? | **2 December 2027** for Annex III systems (postponed from 2 August 2026 by Reg. (EU) 2026/1744). | Art. 113, point (c)(i) (`AIA-CONS`) |
 
-**What already applies today, regardless of the postponement:** GDPR Art. 22 (solely automated decisions with significant effects) and Art. 35 (DPIA); in Spain, the works council's right to be informed of the parameters, rules and instructions on which algorithms affecting access to employment are based (Estatuto de los Trabajadores art. 64.4.d, added by Ley 12/2021); Art. 4 AI literacy (softened by the Omnibus to "take measures to support" staff AI literacy rather than ensure a sufficient level); Art. 5 prohibitions; Art. 50.
+**What already applies today, regardless of the postponement:** GDPR Art. 22 (solely automated decisions with legal or similarly significant effects) and Art. 35 (DPIA) (`GDPR`); in Spain, the works council's right to be informed of the parameters, rules and instructions on which algorithms affecting access to employment are based (Estatuto de los Trabajadores art. 64.4.d, added by RDL 9/2021 and Ley 12/2021, `ET`); Art. 4 AI literacy (softened by the Omnibus to "take measures to support" staff AI literacy rather than ensure a sufficient level); Art. 5 prohibitions; Art. 50.
+
+Reg. (EU) 2026/1744 also adds new Art. 5 prohibitions (non-consensual intimate images, child sexual abuse material) with a compliance date of 2 December 2026, according to a secondary source (`HOUTHOFF`) ⚠️ TO VERIFY. They are not relevant to this system.
 
 ---
 
@@ -48,31 +52,31 @@ Roles under the AI Act:
 | Obligation | What an auditor would ask to see | AuraComply | Level |
 |---|---|---|---|
 | Risk management system (Art. 9) | Risk register, treatment, testing plan | Seal each approved version (hash + date) | R |
-| Data and data governance, incl. examination for possible biases (Art. 10(2)(f)–(g)) | Dataset description, bias examination results | Seal dataset hashes and bias-test results per model version | R |
+| Data and data governance: examination for possible biases (Art. 10(2)(f)) and measures to detect, prevent and mitigate them (Art. 10(2)(g)) ⚠️ TO VERIFY | Dataset description, bias examination results | Seal dataset hashes and bias-test results per model version | R |
 | Technical documentation (Art. 11, Annex IV) | The document set per version | Seal the set per release | R |
-| **Automatic logging capability (Art. 12)** | Logs that allow tracing the system's operation over its lifetime | **Core function:** every ranking, shortlist and status message as a hash-chained event, with model version, `product`, `step` and regulatory tags in the hashed payload | **E** |
-| Instructions for use (Art. 13) | Instructions incl. human-oversight measures and log interpretation | — | — |
-| **Human oversight by design (Art. 14)** — incl. the ability to disregard or override the output (14(4)(d)) and to stop the system (14(4)(e)) | Evidence that overrides and stops actually happen and are recorded | Oversight events (approve / override / reject / halt) sealed next to the decision they refer to | R → E once oversight metrics exist (see §5) |
+| **Automatic logging capability (Art. 12)** | Logs that allow tracing the system's operation over its lifetime (`AIA-CONS`) | **Core function:** every ranking, shortlist and status message as a hash-chained event, with model version, `product`, `step` and regulatory tags in the hashed payload | **E** |
+| Instructions for use (Art. 13) ⚠️ TO VERIFY | Instructions incl. human-oversight measures and log interpretation | — | — |
+| **Human oversight by design (Art. 14)** — incl. the ability to disregard, override or reverse the output (14(4)(d)) ⚠️ TO VERIFY and to stop the system (14(4)(e), `AIA-CONS`) | Evidence that overrides and stops actually happen and are recorded | Oversight events (approve / override / reject / halt) sealed next to the decision they refer to | R → E once oversight metrics exist (see §5) |
 | Accuracy, robustness, cybersecurity (Art. 15) | Test results, security measures | Seal test results; signed images and SBOMs for the logging component itself | R |
-| Quality management system (Art. 17) | The QMS | — (ISO/IEC 42001 is the natural structure; see `iso42001-nist-mapping.md`) | — |
-| Keep logs under its control ≥ 6 months (Art. 19) | Retention evidence | Append-only chain; retention floor `todo-verify` (see mapping doc §9.2) | E (partial) |
-| Conformity assessment + EU database registration (Art. 43, 49) | Declaration, registration | — | — |
-| Post-market monitoring (Art. 72), serious incidents (Art. 73) | Monitoring plan, incident reports with dates | Incident and report events; reporting-latency metrics | **E** |
+| Quality management system (Art. 17) | The QMS | — (ISO/IEC 42001 is the natural structure; see `iso42001-nist-mapping.md`. EN 18286:2026 is the harmonised standard cited for Art. 17, `HS-DEC`) | — |
+| Keep logs under its control ≥ 6 months (Art. 19(1), `AIA-CONS`) | Retention evidence | Append-only chain; retention floor ⚠️ TO VERIFY (kernel fact, aligned with kernel v0.6.0 in T3.3; see mapping doc §9.2) | E (partial) |
+| Conformity assessment + EU database registration (Art. 43, 49) ⚠️ TO VERIFY | Declaration, registration | — | — |
+| Post-market monitoring (Art. 72) ⚠️ TO VERIFY, serious incidents (Art. 73, `AIA-CONS`) | Monitoring plan, incident reports with dates | Incident and report events; reporting-latency metrics | **E** |
 
 ### 3.2 Deployer (the employer)
 
 | Obligation | What an auditor would ask to see | AuraComply | Level |
 |---|---|---|---|
-| Use according to the instructions (Art. 26(1)) | Procedure | — | — |
-| **Assign human oversight to competent people (Art. 26(2))** | Named role, training, and proof that the recruiter actually reviewed | Oversight event with a **pseudonymous** reviewer role ID and the time between proposal and human decision | R |
-| Input data relevant and representative, where the deployer controls it (Art. 26(4)) | Data checks | — | — |
-| Monitor operation, inform provider, report serious incidents (Art. 26(5)) | Monitoring records | Incident events and deadline metrics | **E** |
-| **Keep logs ≥ 6 months (Art. 26(6))** | Logs under the deployer's control | Per-tenant chain; the employer can verify it independently (`/verify`, `verify_chain.py`, client receipts) | **E** |
-| **Inform workers' representatives and affected workers before use at the workplace (Art. 26(7))** | Dated notice | Seal the notice (hash + date) so the date is provable | R |
-| DPIA using the provider's information (Art. 26(9); GDPR Art. 35) | DPIA | Seal the approved version | R |
-| **Inform candidates that they are subject to the system (Art. 26(11))** | Notice text and when it was shown | Seal notice version; a "notice shown" event per application if required | R |
-| Explanation of an individual decision on request (Art. 86) | Explanation of the AI's role and the main elements of the decision | The sealed decision event (scores, reasons, model version) plus the oversight event are the **record the explanation is built from** — not the explanation itself | R |
-| FRIA (Art. 27) | — | **Not required for a private employer**: Art. 27 covers public-law bodies, private entities providing public services, and Annex III 5(b)–(c) (credit, insurance) | — |
+| Use according to the instructions (Art. 26(1)) ⚠️ TO VERIFY | Procedure | — | — |
+| **Assign human oversight to competent people (Art. 26(2), `AIA-CONS`)** | Named role, training, and proof that the recruiter actually reviewed | Oversight event with a **pseudonymous** reviewer role ID and the time between proposal and human decision | R |
+| Input data relevant and sufficiently representative, where the deployer controls it (Art. 26(4)) ⚠️ TO VERIFY | Data checks | — | — |
+| Monitor operation, inform provider, report serious incidents (Art. 26(5)) ⚠️ TO VERIFY | Monitoring records | Incident events and deadline metrics | **E** |
+| **Keep logs ≥ 6 months, to the extent they are under the deployer's control (Art. 26(6), `AIA-CONS`)** | Logs under the deployer's control | Per-tenant chain; the employer can verify it independently (`/verify`, `verify_chain.py`, client receipts) | **E** |
+| **Inform workers' representatives and affected workers before use at the workplace (Art. 26(7))** ⚠️ TO VERIFY | Dated notice | Seal the notice (hash + date) so the date is provable | R |
+| DPIA using the provider's information under Art. 13 (Art. 26(9) ⚠️ TO VERIFY; GDPR Art. 35, `GDPR`) | DPIA | Seal the approved version | R |
+| **Inform candidates that they are subject to the system (Art. 26(11))** ⚠️ TO VERIFY | Notice text and when it was shown | Seal notice version; a "notice shown" event per application if required | R |
+| Explanation of an individual decision on request (Art. 86(1)) ⚠️ TO VERIFY | Explanation of the AI's role and the main elements of the decision | The sealed decision event (scores, reasons, model version) plus the oversight event are the **record the explanation is built from** — not the explanation itself | R |
+| FRIA (Art. 27) | — | **Not required for a private employer**, unless it is a private entity providing public services: Art. 27(1) covers public-law bodies, private entities providing public services, and deployers of Annex III 5(b)–(c) (credit, insurance) (`AIA-CONS`) | — |
 
 ---
 
@@ -92,7 +96,7 @@ ATS application ──► [1] screening decision event (agent)
 
 Design points that matter in HR:
 
-- **No personal data in the chain.** AuraComply rejects PII before anything is written (`find_pii`). Candidates and recruiters appear only as pseudonymous references; the key that links a reference to a person stays in the ATS. This is what lets an immutable log coexist with the GDPR right to erasure: deleting the mapping in the ATS leaves an anonymous record in the chain. `todo-verify`: whether a pseudonymous reference is still personal data for the controller (it usually is — GDPR Recital 26), which affects the DPIA but not the design.
+- **No personal data in the chain.** AuraComply rejects PII before anything is written (`find_pii`). Candidates and recruiters appear only as pseudonymous references; the key that links a reference to a person stays in the ATS. This is what lets an immutable log coexist with the GDPR right to erasure: deleting the mapping in the ATS leaves an anonymous record in the chain. ⚠️ TO VERIFY: whether a pseudonymous reference is still personal data for the controller (it usually is — GDPR Recital 26, `GDPR-R26`, not yet checked against EUR-Lex; this point is revised in T3.3), which affects the DPIA but not the design.
 - **Reasons as codes, not prose.** Free text is where personal data and bias leak in. Reason codes from a closed list are easier to audit and to explain (Art. 86).
 - **Exact step names and tag terms** must come from AuraComply's typed schemas and `config/frameworks/aiact.yaml`; this note does not invent them.
 
@@ -111,17 +115,47 @@ Design points that matter in HR:
 
 - **The one-line classification:** recruitment and candidate evaluation = Annex III 4(a) = high-risk; profiling closes the Art. 6(3) door.
 - **Provider vs deployer:** the vendor builds logging (Art. 12) and oversight features (Art. 14); the employer keeps the logs (26(6)), staffs the oversight (26(2)), and informs workers and candidates (26(7), 26(11)).
-- **FRIA trap:** private employers are not obliged to do a FRIA — but they do need a DPIA (GDPR Art. 35, referenced by Art. 26(9)).
+- **FRIA trap:** private employers are not obliged to do a FRIA (unless they provide public services) — but they do need a DPIA (GDPR Art. 35, referenced by Art. 26(9)).
 - **Dates after the Omnibus:** prohibitions since Feb 2025; Art. 50 since Aug 2026; Annex III high-risk from 2 Dec 2027. Spanish ET 64.4.d and GDPR Art. 22 apply now.
-- **Escalate to Legal:** whether a ranking is a "decision" under GDPR Art. 22 when a human approves it (depends on how meaningful the review is); provider vs deployer role after customer customisation; whether pseudonymised references in the chain change the DPIA.
+- **Escalate to Legal:** whether a ranking is a "decision" under GDPR Art. 22 when a human approves it (depends on how meaningful the review is); provider vs deployer role after customer customisation (Art. 25); whether pseudonymised references in the chain change the DPIA.
 
 ---
 
-## Sources (accessed 2026-10-20 unless stated)
+## 7. Source check
 
-- Regulation (EU) 2024/1689 (AI Act) — https://eur-lex.europa.eu/eli/reg/2024/1689/oj/eng (Art. 5(1)(f), 6, 9–19, 25–27, 43, 49, 50, 72, 73, 86; Annex III point 4). Article texts as verified in `docs/REGULATORY_MAP.md`; articles not in that map are `todo-verify` against EUR-Lex.
-- Cuatrecasas, *The Digital Omnibus on AI: How Does It Impact Employment Relations?* — https://www.cuatrecasas.com/en/spain/labor-and-employment/art/digital-omnibus-on-ai-how-does-it-impact-employment-relations (Annex III employment obligations from 2 Dec 2027; Art. 4 softened; ET 64.4.d and GDPR Art. 22 apply now).
-- Houthoff, *AI Act: transparency obligations and the AI Omnibus Regulation* — https://www.houthoff.com/insights/news/ai-act-transparency-obligations-and-the-ai-omnibus-regulation/ (Art. 50 applies since 2 Aug 2026).
-- Estatuto de los Trabajadores, art. 64.4.d (as amended by Ley 12/2021) — BOE consolidated text. `todo-verify`: fetch and cite the BOE link directly.
-- Regulation (EU) 2016/679 (GDPR), Art. 22, 35, Recital 26.
+`AIA-CONS` items marked "Sourced" were checked by the author in the browser for folders 01 and 02 (see those documents). EUR-Lex cannot be read automatically, so every other AI Act item stays ⚠️ TO VERIFY until the author checks it in the browser.
+
+| Claim | Source | Status |
+|---|---|---|
+| Art. 5(1)(f) emotion inference in the workplace; whether it covers candidates | `AIA-CONS` | ⚠️ TO VERIFY — text not yet checked in `AIA-CONS`; the extension to candidates needs the Commission guidelines on prohibited practices (not in `references.md`) |
+| Art. 5 applies since 2.2.2025 (Art. 113(a)); new Omnibus prohibitions from 2.12.2026 | `AIA-CONS`; `HOUTHOFF` (secondary) | ⚠️ TO VERIFY — Art. 113(a) not yet checked; new prohibitions known only from a secondary source |
+| Art. 6(2) + Annex III point 4(a) | `AIA-CONS` | ⚠️ TO VERIFY — Annex III point 4 not yet checked (folder 02 checked point 2 only) |
+| Art. 6(3) last subparagraph: profiling is always high-risk | `AIA-CONS` | Sourced (checked for folder 02; unchanged by Reg. (EU) 2026/1744) |
+| Ranking = profiling (GDPR Art. 4(4); AI Act Art. 3(52)) | `GDPR`; `AIA-CONS` | Author's interpretation; Art. 3(52) ⚠️ TO VERIFY |
+| Art. 10(2)(f)–(g), 13, 14(4)(d), 17, 25(1), 43, 49, 72 | `AIA-CONS` | ⚠️ TO VERIFY — not yet checked in `AIA-CONS` |
+| Art. 12, 14(4)(e), 19(1), 73 | `AIA-CONS` | Sourced (checked for folders 01 and 02) |
+| Art. 26(2), 26(6) | `AIA-CONS` | Sourced (checked for folder 02) |
+| Art. 26(1), (4), (5), (7), (9), (11) | `AIA-CONS` | ⚠️ TO VERIFY — not yet checked in `AIA-CONS` |
+| Art. 27(1) scope: private employer not covered unless it provides public services | `AIA-CONS` | Sourced (checked for folder 02). Wording corrected in v0.2: the draft omitted the public-services case |
+| Art. 50(1) wording and application from 2.8.2026 | `AIA-CONS`; `HOUTHOFF` (secondary) | ⚠️ TO VERIFY — not yet checked in `AIA-CONS`; the secondary source supports the date. Wording corrected in v0.2: 50(1) is a provider design duty with an "obvious to a reasonably well-informed person" exception |
+| Art. 86(1) explanation | `AIA-CONS` | ⚠️ TO VERIFY — not yet checked in `AIA-CONS` |
+| Annex III high-risk from 2.12.2027 (Art. 113(c)(i)) | `AIA-CONS`; `OMNIBUS` | Sourced (checked for folders 01 and 02) |
+| GDPR Art. 4(4), 22, 35 | `GDPR` | Sourced (act verified in browser; text unchanged since 2016) |
+| ET art. 64.4.d | `ET` | Sourced (verified in browser) |
+| Art. 4 "softened"; "anonymous record"; kernel facts (`find_pii`, retention floor) | — | Not handled here; revised in T3.3 |
+
+---
+
+## Sources (accessed 2026-12-26 unless stated; IDs from `references.md`)
+
+- Regulation (EU) 2024/1689 (AI Act), consolidated version of 27/07/2026, ELI http://data.europa.eu/eli/reg/2024/1689/2026-07-27 — https://eur-lex.europa.eu/legal-content/EN/AUTO/?uri=CELEX:02024R1689-20260727 (`AIA-CONS`) — Art. 3(52), 5(1)(f), 6(2), 6(3), 9–19, 25–27, 43, 49, 50, 72, 73, 86, 113; Annex III point 4. Status of each article in §7.
+- Regulation (EU) 2026/1744 (Digital Omnibus on AI), ELI http://data.europa.eu/eli/reg/2026/1744/oj (`OMNIBUS`).
+- Commission Implementing Decision (EU) 2026/2274 (harmonised standards; EN 18286:2026 for Art. 17) (`HS-DEC`).
+- Regulation (EU) 2016/679 (GDPR), Art. 4(4), 22, 35 — https://eur-lex.europa.eu/eli/reg/2016/679/oj (`GDPR`); Recital 26 (`GDPR-R26`, ⚠️ TO VERIFY against EUR-Lex).
+- Estatuto de los Trabajadores, art. 64.4.d — BOE consolidated text, https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430 (`ET`).
+- Houthoff, *AI Act: transparency obligations and the AI Omnibus Regulation* (1 September 2026), secondary source — https://www.houthoff.com/insights/news/ai-act-transparency-obligations-and-the-ai-omnibus-regulation/ (`HOUTHOFF`) (Art. 50 applies since 2 Aug 2026; new Art. 5 prohibitions).
 - Related project docs: `iso42001-nist-mapping.md`.
+
+## Change log
+
+- v0.2 (2026-12-26, T3.2): sources checked claim by claim (§7); AI Act link points to the consolidated text (`AIA-CONS`); secondary sources replaced by primary ones (Cuatrecasas removed; Houthoff kept, labelled secondary, for the Art. 50 date); five `todo-verify` markers closed or converted to ⚠️ TO VERIFY; Art. 27(1) and Art. 50(1) wording corrected; Art. 10(2)(g) and Art. 25(1) criteria added.

@@ -1,6 +1,6 @@
 # References
 
-Last updated: 2026-11-13
+Last updated: 2026-12-26
 
 Sources cited in this repository. `Consulted` is the date the source was opened and checked. A source that could not be checked is marked `⚠️ TO VERIFY`.
 
@@ -32,3 +32,4 @@ Sources cited in this repository. `Consulted` is the date the source was opened 
 | BGBL-2026-199 | Bundesgesetzblatt 2026 I Nr. 199 (law of 03.07.2026), Art. 3 amending BDSG §§ 62 and 70 | https://www.recht.bund.de/bgbl/1/2026/199/VO.html | 2026-11-05 | Verified (WebFetch) |
 | CJEU-C34-21 | CJEU, judgment of 30 March 2023, C-34/21, EU:C:2023:270, CELEX 62021CJ0034. Art. 88(1)–(2) GDPR: operative parts 1–2; paras 11, 65, 71, 74–75, 80–84, 88–89 | https://infocuria.curia.europa.eu/tabs/document/C/2021/C-0034-21-00000000RP-01-P-01/ARRET/272066-ES-1-html | 2026-11-05 | Verified by author on 2026-11-05 — full judgment read on InfoCuria (ES) |
 | CADDY-LOG | Caddy documentation, Caddyfile `log` directive: access logging is enabled only by this directive; file output defaults `roll_keep` 10, `roll_keep_for` 2160h (90 days) | https://caddyserver.com/docs/caddyfile/directives/log | 2026-11-05 | Verified (WebFetch) |
+| HOUTHOFF | Houthoff, "AI Act: transparency obligations and the AI Omnibus Regulation" (1 September 2026; no byline): Art. 50 transparency obligations apply since 2 August 2026; transition until 2 December 2026 for machine-readable marking of systems placed on the market before 2 August 2026; Omnibus in force 27 July 2026 (regulation number not given); new Art. 5 prohibitions with compliance by 2 December 2026 (secondary source, law-firm article) | https://www.houthoff.com/insights/news/ai-act-transparency-obligations-and-the-ai-omnibus-regulation/ | 2026-12-26 | Verified (WebFetch) (secondary source) |
