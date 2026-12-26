@@ -67,7 +67,7 @@ The source of each rule (legal reference, SoA control and risk) is in the [Trace
 
 | ID | Rule | Owner |
 |---|---|---|
-| P-16 | Input data (job requirements, ATS fields, CV parsing) **must** be checked before each vacancy goes live. Fields the ranking does not need, such as photos, **must** be removed before the CV reaches the model. | ATS system owner |
+| P-16 | Input data (job requirements, ATS fields, CV parsing) **must** be checked before each vacancy goes live. Fields the ranking does not need, such as photos and cover letters (free text, see P-06), **must** be removed before the CV reaches the model. | ATS system owner |
 | P-17 | Logs under the employer's control **must** be kept for at least six months. The exact period is set in the employer's retention schedule. | AI governance lead |
 | P-18 | To erase a person's data, erase the key in the ATS, not the chain, and erase their entries in the client-side SDK buffer and its backups. Do not assume the records are then anonymous. | DPO |
 | P-19 | TalentFlow **must not** use candidate data from the ATS to enhance its model unless the contract and the DPIA allow it. | DPO |
@@ -125,7 +125,7 @@ One row per rule. Legal references and their status are as in [`hr-screening-age
 | P-13 | Art. 26(7) ⚠️ TO VERIFY (`AIA-CONS`); ET art. 64.4.d for the screening system, 64.5.f for the recruiter oversight records — author's reading, confirm with Legal (`ET`) | A.8.5 | R05 |
 | P-14 | GDPR Art. 35, 36 (`GDPR`); Art. 26(9) ⚠️ TO VERIFY (`AIA-CONS`) | A.5.2, A.5.3 | R02, R09, R10 |
 | P-15 | GDPR Art. 22 (`GDPR`); Art. 86(1) ⚠️ TO VERIFY (`AIA-CONS`) | A.8.3, A.3.3 | R10 |
-| P-16 | Art. 26(4) ⚠️ TO VERIFY (`AIA-CONS`) | A.7.4, A.7.6 | R07 |
+| P-16 | Art. 26(4) ⚠️ TO VERIFY (`AIA-CONS`); cover letters: as P-06 | A.7.4, A.7.6 | R07, R09 |
 | P-17 | Art. 26(6) (`AIA-CONS`) | A.6.2.8 | R08 |
 | P-18 | GDPR Art. 17 (`GDPR`); Recital 26 (`GDPR-R26`, ⚠️ TO VERIFY against EUR-Lex); anonymity after key erasure ⚠️ TO VERIFY per deployment | A.6.2.8 | R09 |
 | P-19 | — | A.7.2 | R09 |
