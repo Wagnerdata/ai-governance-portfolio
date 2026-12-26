@@ -50,7 +50,7 @@ Work order — Sequential: finish folder 03 (T3.2 → T3.9), then folder 04 (T5.
 | T3.6 | AI policy for the deployer (use of AI in recruitment: roles, permitted/forbidden uses incl. no emotion recognition, oversight, worker and candidate information) | Policy draft, each rule linked to its source | done (`ai-policy.md` v0.1: 22 rules P-01–P-22; Traceability annex links each rule to its legal reference, SoA control and risk ID) |
 | T3.7 | Data documentation for the screening model (datasheet: sources, purpose, bias examination, retention; AI Act Art. 10) — fictitious provider data | Datasheet, open points marked | done (`datasheet.md` v0.1: provider declaration by Art. 10 elements (⚠️ TO VERIFY), illustrative figures; employer input data and tests; review "accepted with conditions" C1–C5) |
 | T3.8 | Human oversight procedure with aggregate metrics (override rate, time to human decision); Art. 14, 26(2) | Procedure + metric definitions | done (`human-oversight-procedure.md` v0.1: 7-step procedure recorded as in kernel v0.6.0; override rate, time to decision (median, P10), share below Tmin, sample disagreement; aggregated only, min. size; R02 re-rating path under B.3) |
-| T3.9 | Spanish summary of folder 03 (`⚠️ TO VERIFY` and "asesoramiento legal", as in T2.4/T2.8) | "Resumen (ES)" section added | pending |
+| T3.9 | Spanish summary of folder 03 (`⚠️ TO VERIFY` and "asesoramiento legal", as in T2.4/T2.8) | "Resumen (ES)" section added | done ("Resumen (ES)" in `03-hr-screening-agent/README.md`, covering the six documents; open points kept as `⚠️ TO VERIFY`) |
 
 ## 04 – AI audit exercise (fictitious)
 
@@ -102,3 +102,4 @@ Work order — Sequential: finish folder 03 (T3.2 → T3.9), then folder 04 (T5.
 | B16 | Kernel weaknesses found in the DPIA review (T2.6); details tracked privately in the kernel repository. | pending |
 | B17 | DPIA (02) points left open in T2.7: NIS2 evidence retention period (depends on national transposition; Spain has no law in force); exact URL of the AEPD list PDF (aepd.es blocks direct access). | pending |
 | B18 | German variant of the HR case (BetrVG § 87(1) Nr. 6, § 95, § 90). | pending |
+| B19 | Author verification of the open AI Act/Charter/BOE points in folder 03 (list in hr-screening-agent.md §7). | pending |
