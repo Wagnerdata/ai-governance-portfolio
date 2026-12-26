@@ -50,7 +50,7 @@ The source of each rule (legal reference, SoA control and risk) is in the [Trace
 
 | ID | Rule | Owner |
 |---|---|---|
-| P-09 | Only named, trained recruiters with the authority to change or reject a shortlist **may** review it. Oversight metrics (override rate, time to decision) **must** be reported in aggregate only, never per person. | Head of Talent Acquisition |
+| P-09 | Only named, trained recruiters with the authority to change or reject a shortlist **may** review it. Before deciding, recruiters **must** also review the reason codes of a sample of candidates who were not shortlisted. Oversight metrics (override rate, time to decision) **must** be reported in aggregate only, never per person. | Head of Talent Acquisition |
 | P-10 | While R02 is rated high, a second reviewer **must** check a random sample of shortlists each month. Results are reported in aggregate and are not used to evaluate recruiters. | Head of Talent Acquisition |
 | P-11 | The AI governance lead **may** suspend use at any time. The stop function **must** be tested before go-live and periodically. | AI governance lead |
 
@@ -118,7 +118,7 @@ One row per rule. Legal references and their status are as in [`hr-screening-age
 | P-06 | GDPR Recital 26 (`GDPR-R26`, ⚠️ TO VERIFY against EUR-Lex) | A.2.2, A.4.6 | R09 |
 | P-07 | Art. 25(1) ⚠️ TO VERIFY (`AIA-CONS`) | A.10.2 | R12 |
 | P-08 | — | A.6.2.5 | R03, R06, R12 |
-| P-09 | Art. 26(2) (`AIA-CONS`); Art. 14(4)(d) ⚠️ TO VERIFY | A.3.2, A.4.6, A.9.2, A.9.3 | R02 |
+| P-09 | Art. 26(2) (`AIA-CONS`); Art. 14(4)(d) ⚠️ TO VERIFY; non-shortlisted sample: — ([`human-oversight-procedure.md`](human-oversight-procedure.md) §2, step 2) | A.3.2, A.4.6, A.9.2, A.9.3 | R01, R02 |
 | P-10 | — (`risk-register-soa.md` B.3) | A.9.2 | R02 |
 | P-11 | Art. 14(4)(e) (`AIA-CONS`) | ORG.3 | R13 |
 | P-12 | Art. 26(11) ⚠️ TO VERIFY; Art. 50(1) ⚠️ TO VERIFY (`AIA-CONS`); GDPR Art. 13, 14 (`GDPR`) | A.8.2 | R04 |

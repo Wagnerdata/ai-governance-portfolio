@@ -44,7 +44,7 @@ All AI Act references are to the consolidated version of 27/07/2026 (`AIA-CONS`)
 | ID | Risk | Affected parties | Source | Inherent | Treatment | Controls | Owner | Residual |
 |---|---|---|---|---|---|---|---|---|
 | R01 | Bias or discrimination in the ranking (training data or features disadvantage groups of candidates) | Candidates, especially protected groups | Provider: Art. 10(2)(f)–(g) ⚠️ TO VERIFY; deployer: Art. 26(4) ⚠️ TO VERIFY (`AIA-CONS`) | 2×3 = 6 high | Mitigate: request bias-examination results from TalentFlow per model version; check the employer's own input data; review outcomes in the impact assessment; reporting channel for concerns | A.10.3, A.7.2, A.7.4, A.5.4, A.6.2.6, A.3.3 | Head of Talent Acquisition | 1×3 = 3 medium |
-| R02 | Rubber-stamp oversight: recruiters approve shortlists without real review (automation bias) | Candidates; recruiters | Art. 14(4)(d) ⚠️ TO VERIFY; Art. 26(2) (`AIA-CONS`) | 3×3 = 9 high | Mitigate: named oversight roles with authority to override; training on automation bias; review of **aggregated** override rate and time to decision (not per person). **Compensating control until oversight metrics exist:** each month a second reviewer checks a random sample of shortlists; results are reported in aggregate and are not used to evaluate recruiters | A.3.2, A.4.6, A.9.2, A.9.3 | Head of Talent Acquisition | 2×3 = 6 high — AuraComply records each review but cannot prove it was meaningful, and oversight metrics are not in the kernel yet ([`hr-screening-agent.md`](hr-screening-agent.md) §5). Go-live needs top-management approval (B.3), which does not replace GDPR Art. 36 prior consultation (`GDPR`; see B.3) |
+| R02 | Rubber-stamp oversight: recruiters approve shortlists without real review (automation bias) | Candidates; recruiters | Art. 14(4)(d) ⚠️ TO VERIFY; Art. 26(2) (`AIA-CONS`) | 3×3 = 9 high | Mitigate: named oversight roles with authority to override; training on automation bias; review of **aggregated** override rate and time to decision (not per person). **Compensating control until oversight metrics exist:** each month a second reviewer checks a random sample of shortlists; results are reported in aggregate and are not used to evaluate recruiters. Procedure and metrics: [`human-oversight-procedure.md`](human-oversight-procedure.md) | A.3.2, A.4.6, A.9.2, A.9.3 | Head of Talent Acquisition | 2×3 = 6 high — AuraComply records each review but cannot prove it was meaningful, and oversight metrics are not in the kernel yet ([`hr-screening-agent.md`](hr-screening-agent.md) §5). Go-live needs top-management approval (B.3), which does not replace GDPR Art. 36 prior consultation (`GDPR`; see B.3) |
 | R03 | Emotion inference enters the system (e.g. a video-interview feature is enabled) | Candidates | Art. 5(1)(f) ⚠️ TO VERIFY, including whether "workplace" covers candidates (`AIA-CONS`) | 2×3 = 6 high | Avoid: excluded in the contract and the requirements given to TalentFlow; prohibited in the AI policy; any new feature checked against intended use before deployment | A.2.2, A.6.2.2, A.9.4, A.6.2.5, A.10.2 | AI governance lead | 1×3 = 3 medium |
 | R04 | Candidates not informed that they are subject to the system, or not told they are chatting with an AI system | Candidates | Art. 26(11) ⚠️ TO VERIFY; Art. 50(1) ⚠️ TO VERIFY (`AIA-CONS`) | 2×2 = 4 medium | Mitigate: candidate notice in the application flow; AI disclosure in the chat; notice versions sealed | A.8.2, A.8.5 | Head of Talent Acquisition | 1×2 = 2 low |
 | R05 | Workers' representatives and affected workers not informed before use | Works council; recruiters and other staff | Art. 26(7) ⚠️ TO VERIFY (`AIA-CONS`); ET art. 64.4.d for the screening system, 64.5.f for the recruiter oversight records — author's reading, confirm with Legal (`ET`) | 2×2 = 4 medium | Mitigate: dated information to the works council before go-live; notice to staff; notice sealed so the date is provable | A.8.5, A.2.3, A.3.2 | Labour relations manager | 1×2 = 2 low |
@@ -160,8 +160,8 @@ The controls were selected from the risks in Part B and then checked against all
 
 | Control | Applicable | Justification | Status | Evidence |
 |---|---|---|---|---|
-| A.9.2 Processes for responsible use | yes | Recruiter oversight process (Art. 26(2), `AIA-CONS`): approve, change or reject each shortlist | planned | R02, R10 · R (typed approval and override steps, linked by `trace_id`) |
-| A.9.3 Objectives for responsible use | yes | E.g. aggregated override-rate and time-to-decision objectives, reviewed by the AI governance lead | planned | R02, R11 · — |
+| A.9.2 Processes for responsible use | yes | Recruiter oversight process (Art. 26(2), `AIA-CONS`): approve, change or reject each shortlist. Procedure: [`human-oversight-procedure.md`](human-oversight-procedure.md) §2 | planned | R02, R10 · R (typed approval and override steps, linked by `trace_id`) |
+| A.9.3 Objectives for responsible use | yes | E.g. aggregated override-rate and time-to-decision objectives, reviewed by the AI governance lead. Metric definitions: [`human-oversight-procedure.md`](human-oversight-procedure.md) §3 | planned | R02, R11 · — |
 | A.9.4 Intended use | yes | Use only for screening as instructed (Art. 26(1) ⚠️ TO VERIFY); no emotion inference; no other HR decisions | planned | R03, R06, R12 · R |
 
 ### A.10 Third-party and customer relationships
@@ -181,8 +181,8 @@ Annex A has no line for agents that act through tools. These are the organisatio
 | Control | Applicable | Justification | Status | Evidence |
 |---|---|---|---|---|
 | ORG.1 Tool-permission limits per agent | via supplier | Enforced in TalentFlow's agent runtime; the employer defines which actions the agent may take (schedule interviews, send status messages). **Evidence requested:** the list of tools and actions the agent can use per version, and how the limits are configured. **Check (A.10.3):** steps 1–5; no action outside the list the employer approved | planned | R03, R12 · — |
-| ORG.2 Human approval before named actions | yes | No shortlist leaves the system without a recruiter decision | planned | R02, R10 · R |
-| ORG.3 Tested halt mechanism | yes | The provider designs the system so the overseer can stop it (Art. 14(4)(e), `AIA-CONS`); the employer tests that the stop works before go-live and periodically | planned | R13 · R (a halt has no dedicated step in kernel v0.6.0) |
+| ORG.2 Human approval before named actions | yes | No shortlist leaves the system without a recruiter decision. Procedure: [`human-oversight-procedure.md`](human-oversight-procedure.md) §2 | planned | R02, R10 · R |
+| ORG.3 Tested halt mechanism | yes | The provider designs the system so the overseer can stop it (Art. 14(4)(e), `AIA-CONS`); the employer tests that the stop works before go-live and periodically. Procedure: [`human-oversight-procedure.md`](human-oversight-procedure.md) §2, step 7 | planned | R13 · R (a halt has no dedicated step in kernel v0.6.0) |
 
 ---
 
@@ -196,6 +196,7 @@ Annex A has no line for agents that act through tools. These are the organisatio
 
 ## Change log
 
+- 2026-12-26 (T3.8): R02, A.9.2, A.9.3, ORG.2 and ORG.3 link to [`human-oversight-procedure.md`](human-oversight-procedure.md).
 - 2026-12-26 (T3.7): A.7.2–A.7.6 link to [`datasheet.md`](datasheet.md).
 - 2026-12-26 (T3.6): A.2.2 links to [`ai-policy.md`](ai-policy.md).
 - 2026-12-26 (T3.5): aligned with [`impact-assessment.md`](impact-assessment.md) — B.3 and R02 state that top-management approval does not replace GDPR Art. 36 prior consultation; R07 adds removal of fields the ranking does not need (e.g. photos) before the CV reaches the model.

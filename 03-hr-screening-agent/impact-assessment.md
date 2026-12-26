@@ -146,7 +146,7 @@ Ratings, treatments, controls and owners are in [`risk-register-soa.md`](risk-re
 | R04 Candidates not informed | Data protection (Art. 13, 14); effective remedy | Candidate notice; AI disclosure in chat; notice versions sealed | Low |
 | R05 Workers not informed | Information and consultation of workers | Dated information to the works council before go-live | Low |
 | R06 Insufficient instructions | Access to work (indirect) | Instructions per version checked before go-live | Low |
-| R07 Input data quality, incl. special categories in CVs | Non-discrimination; data protection | Checks on job requirements, ATS mapping and CV parsing; fields the ranking does not need, such as photos, are removed before the CV reaches the model | Low |
+| R07 Input data quality, incl. special categories in CVs | Non-discrimination; data protection | Checks on job requirements, ATS mapping and CV parsing; fields the ranking does not need, such as photos and cover letters (free text, see [`ai-policy.md`](ai-policy.md) P-06), are removed before the CV reaches the model | Low |
 | R08 Logs not kept ≥ 6 months | Effective remedy | Retention period in the employer's policy | Low |
 | R09 Personal data in logs, re-identification | Data protection; private life | Pseudonym format; reason codes; SDK buffer in the erasure procedure; erase the key, not the chain; no join with HR data. Anonymity after key erasure ⚠️ TO VERIFY per deployment | Medium |
 | R10 Solely automated decision | Data protection (Art. 22); effective remedy | No rejection without a recruiter decision; Art. 22(3) routes provided | Medium |
@@ -187,4 +187,5 @@ Ratings, treatments, controls and owners are in [`risk-register-soa.md`](risk-re
 
 ## Change log
 
+- 2026-12-26 (T3.8): R07 row adds cover letters to the fields removed before the model, as in the register and the policy.
 - v0.1 (2026-12-26, T3.5): first draft — DPIA screening (Art. 35(3), WP248, AEPD list), description, necessity and proportionality, voluntary FRIA (Art. 27(1) scope, Art. 27(4) link), risks linked to R01–R13, consultation and Art. 36.
