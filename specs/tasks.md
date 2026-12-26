@@ -61,7 +61,7 @@ Work order — Sequential: finish folder 03 (T3.2 → T3.9), then folder 04 (T5.
 | ID | Task | Done when | Status |
 |---|---|---|---|
 | T5.0 | Plan folder 04 (AI audit exercise) | Folder-04 tasks added to `tasks.md` | done |
-| T5.1 | Audit programme: objectives, scope, criteria, 3-year cycle (stage 1, stage 2, surveillance, recertification), programme risks | Programme document | pending |
+| T5.1 | Audit programme: objectives, scope, criteria, 3-year cycle (stage 1, stage 2, surveillance, recertification), programme risks | Programme document | done (`04-ai-audit-exercise/audit-programme.md` v0.1: objectives, scope, criteria with status, illustrative cycle from G − 8 weeks to G + 33 months, methods incl. re-performance, programme risks) |
 | T5.2 | Stage-2 audit plan: scope, criteria, agenda, team roles (lead auditor, technical expert), sampling | Plan document | pending |
 | T5.3a–e | Audit checklists, one per folder-03 document (risk register + SoA, impact assessment, AI policy, data documentation, human oversight): question, criterion, evidence to request, technique (interview, document review, observation, re-performance). Author drafts own questions first | Checklist per document | pending |
 | T5.4 | Synthetic audit evidence (records, interview notes, log extract), clearly labelled fictitious, with planted gaps (e.g. rubber-stamp oversight, undated worker notice, unjustified SoA exclusion) | Evidence set | pending |
