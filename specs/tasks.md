@@ -1,6 +1,6 @@
 # Tasks
 
-Last updated: 2026-11-13
+Last updated: 2026-12-26
 
 One task per commit. Status: `done` · `in progress` · `pending`.
 
@@ -77,7 +77,7 @@ Work order — Sequential: finish folder 03 (T3.2 → T3.9), then folder 04 (T5.
 | T4.0 | Polish wording for public release | No references to interviews or study notes in public documents: "Study notes (interview revision)" → "Key points" in 01 mapping §10, 02 classification §5, 02 DPIA §8 and 03 hr-screening-agent §6; neutral wording for "interviewers" (mapping §1) and "What to say about AuraComply" (mapping §10); "Re-checked…" note moved to a final "Change log" section; blank line between paragraphs in §1 | done |
 | T4.1 | Update README folder status for reviewed folders | Status in README matches folder READMEs | done |
 | T4.2 | Make the NEW repository (created in T4.3) public; this private repo stays private as archive (author, on GitHub) | 01 and 02 reviewed; the new repository is public | pending |
-| T4.3 | Publish from a fresh repository: after T4.0, T4.1 and T4.4 are done in this private repo, create a new public repo with a single initial commit (GitHub noreply email, no personal data in metadata); keep this private repo as archive | The public repo has one initial commit and `git log --all` there shows no personal email | pending |
+| T4.3 | Publish from a fresh repository: after T4.0, T4.1 and T4.4 are done in this private repo, create a new public repo with a single initial commit (GitHub noreply email, no personal data in metadata); keep this private repo as archive | The public repo has one initial commit and `git log --all` there shows no personal email | done (fresh repo created; single initial commit 6b9997e with GitHub noreply email) |
 | T4.4 | Responsible disclosure (before T4.2): rewrite DPIA rows "Access by the platform's own staff" and "Logs outside the chain" (§5) and B16 so they describe the risk without exploitable detail (no exact paths, route names or decision IDs); keep the technical detail only in the private kernel repo / issue | No unfixed kernel weakness is described in exploitable form | done |
 
 ## Backlog
