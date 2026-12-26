@@ -7,5 +7,6 @@ Fictitious case study: an HR screening agent from a fictitious vendor, "TalentFl
 - [HR screening agent](hr-screening-agent.md) — draft v0.3 (sources checked; folder-02 lessons and kernel v0.6.0 facts applied)
 - [AI risk register and Statement of Applicability](risk-register-soa.md) — draft v0.1 (deployer; 13 risks, 38 Annex A controls)
 - [Impact assessment: DPIA and voluntary FRIA](impact-assessment.md) — draft v0.1
+- [AI policy](ai-policy.md) — draft v0.1 (22 rules)
 
-Status: in progress (AI policy next)
+Status: in progress (data documentation next)

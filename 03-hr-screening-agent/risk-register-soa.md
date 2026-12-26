@@ -93,7 +93,7 @@ The controls were selected from the risks in Part B and then checked against all
 
 | Control | Applicable | Justification | Status | Evidence |
 |---|---|---|---|---|
-| A.2.2 AI policy | yes | Rules for using AI in recruitment: permitted and forbidden uses (no emotion inference), oversight, retention, pseudonym format (policy drafted in T3.6) | planned | R03, R08, R09, R12 · — |
+| A.2.2 AI policy | yes | Rules for using AI in recruitment: permitted and forbidden uses (no emotion inference), oversight, retention, pseudonym format ([`ai-policy.md`](ai-policy.md)) | planned | R03, R08, R09, R12 · — |
 | A.2.3 Alignment with other organisational policies | yes | The AI policy must fit data protection, HR and labour-relations policies (DPIA, works-council information) | planned | R05, R09 · — |
 | A.2.4 Review of the AI policy | yes | Review at set intervals and when TalentFlow releases a new version or the law changes | planned | — · — |
 
@@ -196,5 +196,6 @@ Annex A has no line for agents that act through tools. These are the organisatio
 
 ## Change log
 
+- 2026-12-26 (T3.6): A.2.2 links to [`ai-policy.md`](ai-policy.md).
 - 2026-12-26 (T3.5): aligned with [`impact-assessment.md`](impact-assessment.md) — B.3 and R02 state that top-management approval does not replace GDPR Art. 36 prior consultation; R07 adds removal of fields the ranking does not need (e.g. photos) before the CV reaches the model.
 - v0.1 (2026-12-26, T3.4): first draft — scope, risk register (13 risks) with risk acceptance criteria (B.3; R02 high residual: compensating control and top-management approval for go-live) and Statement of Applicability (38 Annex A controls + 3 organisation-defined). A.7.2–A.7.6 split into input data (deployer) and training data (via supplier); every "via supplier" row names the evidence requested from TalentFlow and the supplier evidence check (A.10.3).
