@@ -1,13 +1,13 @@
 # AI policy — use of TalentFlow in recruitment
 
-Last updated: 2026-12-26
+Last updated: 2026-12-29
 
 **Fictitious case:** the employer, TalentFlow, its system and the scenario are invented for illustration. No real company or data.
 
-**Status:** draft v0.1, not yet approved · **Owner:** Wagner Campos
+**Status:** draft v0.1.1, not yet approved · **Owner:** Wagner Campos
 **Nature of this document:** technical interpretation, not legal advice. It claims no compliance with any regulation or standard.
 
-Background: [`hr-screening-agent.md`](hr-screening-agent.md) v0.3 (legal analysis), [`risk-register-soa.md`](risk-register-soa.md) v0.1 (risks R01–R13, controls), [`impact-assessment.md`](impact-assessment.md) v0.1 (DPIA and voluntary FRIA). All AI Act references are to the consolidated version of 27/07/2026 (`AIA-CONS`).
+Background: [`hr-screening-agent.md`](hr-screening-agent.md) v0.3.1 (legal analysis), [`risk-register-soa.md`](risk-register-soa.md) v0.1.1 (risks R01–R13, controls), [`impact-assessment.md`](impact-assessment.md) v0.1.1 (DPIA and voluntary FRIA). All AI Act references are to the consolidated version of 27/07/2026 (`AIA-CONS`).
 
 ---
 
@@ -112,7 +112,7 @@ One row per rule. Legal references and their status are as in [`hr-screening-age
 |---|---|---|---|
 | P-01 | Art. 26(1) ⚠️ TO VERIFY; Art. 13 ⚠️ TO VERIFY (`AIA-CONS`) | A.9.4 | R06 |
 | P-02 | Art. 25(1) ⚠️ TO VERIFY (`AIA-CONS`) | A.9.4 | R12 |
-| P-03 | Art. 5(1)(f) ⚠️ TO VERIFY, including whether it covers candidates (`AIA-CONS`) | A.2.2, A.9.4 | R03 |
+| P-03 | Art. 5(1)(f) (`AIA-CONS`); whether it covers candidates ⚠️ TO VERIFY | A.2.2, A.9.4 | R03 |
 | P-04 | GDPR Art. 22 (`GDPR`) | A.9.2, ORG.2 | R10 |
 | P-05 | — | A.9.2 | R02, R09 |
 | P-06 | GDPR Recital 26 (`GDPR-R26`, ⚠️ TO VERIFY against EUR-Lex) | A.2.2, A.4.6 | R09 |
@@ -121,8 +121,8 @@ One row per rule. Legal references and their status are as in [`hr-screening-age
 | P-09 | Art. 26(2) (`AIA-CONS`); Art. 14(4)(d) ⚠️ TO VERIFY; non-shortlisted sample: — ([`human-oversight-procedure.md`](human-oversight-procedure.md) §2, step 2) | A.3.2, A.4.6, A.9.2, A.9.3 | R01, R02 |
 | P-10 | — (`risk-register-soa.md` B.3) | A.9.2 | R02 |
 | P-11 | Art. 14(4)(e) (`AIA-CONS`) | ORG.3 | R13 |
-| P-12 | Art. 26(11) ⚠️ TO VERIFY; Art. 50(1) ⚠️ TO VERIFY (`AIA-CONS`); GDPR Art. 13, 14 (`GDPR`) | A.8.2 | R04 |
-| P-13 | Art. 26(7) ⚠️ TO VERIFY (`AIA-CONS`); ET art. 64.4.d for the screening system, 64.5.f for the recruiter oversight records — author's reading, confirm with Legal (`ET`) | A.8.5 | R05 |
+| P-12 | Art. 26(11); Art. 50(1) (`AIA-CONS`); GDPR Art. 13, 14 (`GDPR`) | A.8.2 | R04 |
+| P-13 | Art. 26(7) (`AIA-CONS`); ET art. 64.4.d for the screening system, 64.5.f for the recruiter oversight records — author's reading, confirm with Legal (`ET`) | A.8.5 | R05 |
 | P-14 | GDPR Art. 35, 36 (`GDPR`); Art. 26(9) ⚠️ TO VERIFY (`AIA-CONS`) | A.5.2, A.5.3 | R02, R09, R10 |
 | P-15 | GDPR Art. 22 (`GDPR`); Art. 86(1) ⚠️ TO VERIFY (`AIA-CONS`) | A.8.3, A.3.3 | R10 |
 | P-16 | Art. 26(4) ⚠️ TO VERIFY (`AIA-CONS`); cover letters: as P-06 | A.7.4, A.7.6 | R07, R09 |
@@ -138,8 +138,9 @@ One row per rule. Legal references and their status are as in [`hr-screening-age
 - `AIA-CONS` — Regulation (EU) 2024/1689 (AI Act), consolidated version of 27/07/2026. Status of each article as in [`hr-screening-agent.md`](hr-screening-agent.md) §7.
 - `GDPR` — Regulation (EU) 2016/679, Art. 13, 14, 17, 22, 35, 36; `GDPR-R26` — Recital 26 (⚠️ TO VERIFY against EUR-Lex).
 - `ET` — Estatuto de los Trabajadores, art. 64.4.d, 64.5.f.
-- Related project docs: [`hr-screening-agent.md`](hr-screening-agent.md) v0.3; [`risk-register-soa.md`](risk-register-soa.md) v0.1; [`impact-assessment.md`](impact-assessment.md) v0.1.
+- Related project docs: [`hr-screening-agent.md`](hr-screening-agent.md) v0.3.1; [`risk-register-soa.md`](risk-register-soa.md) v0.1.1; [`impact-assessment.md`](impact-assessment.md) v0.1.1.
 
 ## Change log
 
+- v0.1.1 (2026-12-29, B19 part 1): Traceability annex — P-03, P-12 and P-13 cite Art. 5(1)(f), 26(7), 26(11) and 50(1) as verified by the author on 2026-12-28 (`AIA-CONS`); coverage of candidates stays ⚠️ TO VERIFY.
 - v0.1 (2026-12-26, T3.6): first draft — scope, roles, 22 rules (staff tables: ID, rule, owner); Traceability annex with one row per rule (legal reference and status, SoA control, risk); breaches and exceptions; approval and review.
