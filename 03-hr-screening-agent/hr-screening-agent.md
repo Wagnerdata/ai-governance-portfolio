@@ -1,10 +1,10 @@
 # Use case: an agentic candidate-screening system — what the EU AI Act asks for, and what AuraComply can evidence
 
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 
 **Fictitious case:** TalentFlow, its system and the scenario below are invented for illustration.
 
-**Status:** draft v0.3.1 · **Date of source check:** 2026-12-26; author verification 2026-12-28 (status of each claim in §7; kernel facts aligned with v0.6.0, commit `1c6c37b`, as described in `dpia.md` v0.5) · **Owner:** Wagner Campos
+**Status:** draft v0.3.2 · **Date of source check:** 2026-12-26; author verification 2026-12-28 and 2026-12-30 (status of each claim in §7; kernel facts aligned with v0.6.0, commit `1c6c37b`, as described in `dpia.md` v0.5) · **Owner:** Wagner Campos
 **Nature of this document:** technical interpretation, not legal advice. AuraComply is not certified against any framework, and using it does not make an organisation compliant.
 
 **Why this document exists:** AuraComply's reference case is energy (`docs/use-cases/energy-nis2.md`). The kernel itself is sector-agnostic. This note applies it to a second, very different domain — HR — to show that the same evidence layer serves any high-risk AI use, and to work through the AI Act obligations that apply to employment.
@@ -33,8 +33,8 @@ Roles under the AI Act:
 
 | Question | Answer | Basis |
 |---|---|---|
-| Is any practice prohibited? | Not as designed. **But:** AI systems that infer emotions of a natural person in the workplace are prohibited, except for medical or safety reasons. Whether "workplace" also covers job candidates (e.g. video interviews) is ⚠️ TO VERIFY; the design excludes emotion inference either way. | Art. 5(1)(f) (`AIA-CONS`, verified by author on 2026-12-28); applicable since 2 February 2025 (Art. 113(a), `AIA-CONS`) |
-| Is it high-risk? | **Yes.** AI systems intended to be used for recruitment or selection — in particular to place targeted job advertisements, to analyse and filter applications and to evaluate candidates — are listed. | **Annex III, point 4(a)**; Art. 6(2) ⚠️ TO VERIFY |
+| Is any practice prohibited? | Not as designed. **But:** AI systems that infer emotions of a natural person in the workplace are prohibited, except for medical or safety reasons. "Workplace" also covers candidates during selection and recruitment, according to the Commission guidelines (non-binding; authoritative interpretation: CJEU) (`GL-PROHIB`, section 7.2.2, para 254), which gives as an example that the use of emotion recognition systems during recruitment is prohibited. The design excludes emotion inference either way. | Art. 5(1)(f) (`AIA-CONS`, verified by author on 2026-12-28); applicable since 2 February 2025 (Art. 113(a), `AIA-CONS`); `GL-PROHIB` (verified by author on 2026-12-30) |
+| Is it high-risk? | **Yes.** AI systems intended to be used for recruitment or selection — in particular to place targeted job advertisements, to analyse and filter applications and to evaluate candidates — are listed. | **Annex III, point 4(a)** (`AIA-CONS`, verified by author on 2026-12-30); Art. 6(2) ⚠️ TO VERIFY |
 | Can the provider use the "no significant risk" derogation? | **No.** An Annex III system is always high-risk when it performs profiling of natural persons (`AIA-CONS`, Art. 6(3), last subparagraph, unchanged by Reg. (EU) 2026/1744). Ranking candidates on their CV data evaluates personal aspects such as performance at work, which is profiling as defined in GDPR Art. 4(4) (`GDPR`; AI Act Art. 3(52) refers to it ⚠️ TO VERIFY). Treating the ranking as profiling is the author's interpretation. | Art. 6(3), last subparagraph |
 | Transparency to candidates who chat with the agent? | Yes. The provider must design the system so that people are informed they are interacting with an AI system, unless this is obvious to a reasonably well-informed, observant and circumspect person in the context of use. | Art. 50(1) (`AIA-CONS`, verified by author on 2026-12-28); applicable since 2 August 2026 (Art. 113, `AIA-CONS`) |
 | When do the high-risk obligations apply? | **2 December 2027** for Annex III systems (postponed from 2 August 2026 by Reg. (EU) 2026/1744). | Art. 113, point (c)(i) (`AIA-CONS`) |
@@ -77,8 +77,14 @@ Reg. (EU) 2026/1744 also adds new Art. 5 prohibitions: Art. 5(1), first subparag
 | **Inform workers' representatives and affected workers before use at the workplace (Art. 26(7), `AIA-CONS`)** | Dated notice | Seal the notice (hash + date) so the date is provable | R |
 | DPIA using the provider's information under Art. 13 (Art. 26(9) ⚠️ TO VERIFY; GDPR Art. 35, `GDPR`) | DPIA | Seal the approved version | R |
 | **Inform candidates that they are subject to the system (Art. 26(11), `AIA-CONS`)** | Notice text and when it was shown | Seal notice version; a "notice shown" event per application if required | R |
-| Explanation of an individual decision on request (Art. 86(1)) ⚠️ TO VERIFY | Explanation of the AI's role and the main elements of the decision | The sealed decision event (scores, reasons, model version) plus the oversight event are the **record the explanation is built from** — not the explanation itself | R |
+| Explanation of an individual decision on request (Art. 86(1), `AIA-CONS`) | Explanation of the AI's role and the main elements of the decision | The sealed decision event (scores, reasons, model version) plus the oversight event are the **record the explanation is built from** — not the explanation itself | R |
 | FRIA (Art. 27) | — | **Not required for a private employer**, unless it is a private entity providing public services: Art. 27(1) covers public-law bodies, private entities providing public services, and deployers of Annex III 5(b)–(c) (credit, insurance) (`AIA-CONS`) | — |
+
+Precisions from the text (`AIA-CONS`, ES version; verified by author on 2026-12-30):
+
+- **Art. 26(7):** the information is given, where applicable, in accordance with Union and national rules and procedures and practice on informing workers. This is the article's own basis for channelling it in Spain through ET art. 64.4.d (§2).
+- **Art. 26(11):** it applies without prejudice to Art. 50. The deployer's notice to candidates (26(11)) and the provider's design duty to disclose the AI system in the chat (50(1)) are separate duties that add up.
+- **Art. 86:** the right in 86(1) applies when the person considers that the decision has an adverse effect on their health, safety or fundamental rights. It does not apply where Union or national law provides exceptions or restrictions (86(2)), and it applies only to the extent the right is not otherwise provided for under Union law (86(3)): it is a subsidiary right. The chapter of Art. 86 and any earlier date of application are not checked here (§7).
 
 ---
 
@@ -132,27 +138,29 @@ Design points that matter in HR:
 
 ## 7. Source check
 
-`AIA-CONS` items marked "Sourced" were checked by the author in the browser for folders 01 and 02 (see those documents). EUR-Lex cannot be read automatically, so every other AI Act item stays ⚠️ TO VERIFY until the author checks it in the browser. Items marked "Verified by author on 2026-12-28" were checked by the author in `AIA-CONS` for backlog B19; Art. 113 was read in the Spanish language version of the same consolidated text.
+`AIA-CONS` items marked "Sourced" were checked by the author in the browser for folders 01 and 02 (see those documents). EUR-Lex cannot be read automatically, so every other AI Act item stays ⚠️ TO VERIFY until the author checks it in the browser. Items marked "Verified by author on 2026-12-28" were checked by the author in `AIA-CONS` for backlog B19; Art. 113 was read in the Spanish language version of the same consolidated text. Items marked "Verified by author on 2026-12-30" (B19 part 2) were read by the author in the Spanish language version of `AIA-CONS` or, for the Commission guidelines, in the Spanish version of `GL-PROHIB`.
 
 | Claim | Source | Status |
 |---|---|---|
 | Art. 5(1)(f) emotion inference in the workplace | `AIA-CONS` | Verified by author on 2026-12-28 — base text (▼B), no ►M1 marks in point (f) |
-| Whether Art. 5(1)(f) covers candidates | Commission guidelines on prohibited practices (not in `references.md`) | ⚠️ TO VERIFY — the author reports that the guidelines include recruitment; literal quote and official PDF URL not yet recorded |
+| Whether Art. 5(1)(f) covers candidates | `GL-PROHIB` (ES), section 7.2.2, para 254, p. 99 | Verified by author on 2026-12-30 — the "workplace" concept applies to candidates during selection and recruitment (power imbalance; intrusiveness already at the hiring stage). Example on the same page: «El uso de sistemas de IA de reconocimiento de emociones durante el proceso de contratación está prohibido.» Guidelines are non-binding; authoritative interpretation: CJEU |
 | Art. 5 applies since 2.2.2025 (Art. 113(a)); new Omnibus prohibitions (Art. 5(1) points (b bis), (b ter); Art. 5(1 bis), (1 ter)) from 2.12.2026 | `AIA-CONS` (ES) | Verified by author on 2026-12-28 — Art. 113(a) (►M1): Chapters I–II from 2.2.2025, the new points and paragraphs from 2.12.2026 |
 | Content of the new Omnibus prohibitions | `HOUTHOFF` (secondary) | ⚠️ TO VERIFY — not yet checked in `AIA-CONS` |
-| Art. 6(2) + Annex III point 4(a) | `AIA-CONS` | ⚠️ TO VERIFY — Annex III point 4 not yet checked (folder 02 checked point 2 only) |
+| Annex III point 4(a) | `AIA-CONS` (ES) | Verified by author on 2026-12-30 — wording matches (recruitment or selection, targeted job advertisements, analysing and filtering applications, evaluating candidates); no ▼M1 marks in point 4 (original text) |
+| Art. 6(2) | `AIA-CONS` | ⚠️ TO VERIFY — not yet checked in `AIA-CONS` |
 | Art. 6(3) last subparagraph: profiling is always high-risk | `AIA-CONS` | Sourced (checked for folder 02; unchanged by Reg. (EU) 2026/1744) |
 | Ranking = profiling (GDPR Art. 4(4); AI Act Art. 3(52)) | `GDPR`; `AIA-CONS` | Author's interpretation; Art. 3(52) ⚠️ TO VERIFY |
 | Art. 10(2)(f)–(g), 13, 14(4)(d), 17, 25(1), 43, 49, 72 | `AIA-CONS` | ⚠️ TO VERIFY — not yet checked in `AIA-CONS` |
 | Art. 12, 14(4)(e), 19(1), 73 | `AIA-CONS` | Sourced (checked for folders 01 and 02) |
 | Art. 26(2), 26(6) | `AIA-CONS` | Sourced (checked for folder 02) |
-| Art. 26(7), (11) | `AIA-CONS` | Verified by author on 2026-12-28 (text). ►M1 marks: ⚠️ TO VERIFY |
+| Art. 26(7), (11) | `AIA-CONS` | Verified by author on 2026-12-28 (text); no ▼M1 marks (original text), verified by author on 2026-12-30. Precisions in §3.2 (26(7) last part; 26(11) "without prejudice to Article 50") |
 | Art. 26(1), (4), (5), (9) | `AIA-CONS` | ⚠️ TO VERIFY — not yet checked in `AIA-CONS` |
 | Art. 27(1) scope: private employer not covered unless it provides public services | `AIA-CONS` | Sourced (checked for folder 02). Wording corrected in v0.2: the draft omitted the public-services case |
 | Art. 27(1)(a)–(f) FRIA elements | `AIA-CONS` | Verified by author on 2026-12-28 — all six points; no ►M1 marks in 27(1) (►M1 marks are in 27(4)–(5)) |
 | Art. 50(1) wording | `AIA-CONS` | Verified by author on 2026-12-28 — incl. the "reasonably well-informed, observant and circumspect person" exception and the criminal-law case. Wording corrected in v0.2: 50(1) is a provider design duty |
 | Art. 50 applies from 2.8.2026 | `AIA-CONS` (ES), Art. 113 | Verified by author on 2026-12-28 — general date of application 2.8.2026; Art. 113 makes no exception for Art. 50 |
-| Art. 86(1) explanation | `AIA-CONS` | ⚠️ TO VERIFY — not yet checked in `AIA-CONS` |
+| Art. 86(1)–(3) explanation | `AIA-CONS` (ES) | Verified by author on 2026-12-30 — 86(1) wording matches, incl. the adverse effect on health, safety or fundamental rights; 86(2) exceptions or restrictions in Union or national law; 86(3) subsidiary right |
+| Chapter of Art. 86 and any earlier date of application | `AIA-CONS` | ⚠️ TO VERIFY — not checked; no claim is made |
 | Annex III high-risk from 2.12.2027 (Art. 113(c)(i)) | `AIA-CONS`; `OMNIBUS` | Sourced (checked for folders 01 and 02); Art. 113(c) (►M1) re-read by author on 2026-12-28 |
 | GDPR Art. 4(4), 22, 35 | `GDPR` | Sourced (act verified in browser; text unchanged since 2016) |
 | ET art. 64.4.d (screening system) and 64.5.f (recruiter oversight records) | `ET` | Sourced (verified in browser); art. 64.4.d verified by author on 2026-12-28 (literal text in the BOE consolidated text in force). Which provision applies to which records: author's reading, aligned with `dpia.md` §1; confirm with Legal |
@@ -169,12 +177,14 @@ Design points that matter in HR:
 - Regulation (EU) 2026/1744 (Digital Omnibus on AI), ELI http://data.europa.eu/eli/reg/2026/1744/oj (`OMNIBUS`).
 - Commission Implementing Decision (EU) 2026/2274 (harmonised standards; EN 18286:2026 for Art. 17) (`HS-DEC`).
 - Regulation (EU) 2016/679 (GDPR), Art. 4(4), 22, 35 — https://eur-lex.europa.eu/eli/reg/2016/679/oj (`GDPR`); Recital 26 (`GDPR-R26`: read on privacy-regulation.eu on 2026-11-05, verified by author; ⚠️ TO VERIFY against EUR-Lex).
+- European Commission, Guidelines on prohibited artificial intelligence practices established by Regulation (EU) 2024/1689 (AI Act), Spanish version, section 7.2.2, para 254, p. 99 — https://digital-strategy.ec.europa.eu/en/library/commission-publishes-guidelines-prohibited-artificial-intelligence-ai-practices-defined-ai-act (`GL-PROHIB`; read by the author on 2026-12-30). Non-binding.
 - Estatuto de los Trabajadores, art. 64.4.d, 64.5.f — BOE consolidated text, https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430 (`ET`).
 - Houthoff, *AI Act: transparency obligations and the AI Omnibus Regulation* (1 September 2026), secondary source — https://www.houthoff.com/insights/news/ai-act-transparency-obligations-and-the-ai-omnibus-regulation/ (`HOUTHOFF`) (content of the new Art. 5 prohibitions; the Art. 50 date is now checked in `AIA-CONS`).
 - Related project docs: `iso42001-nist-mapping.md` (folder 01); `dpia.md` v0.5 and `ai-act-classification.md` (folder 02).
 
 ## Change log
 
+- v0.3.2 (2026-12-30, B19 part 2): author verification of 2026-12-30 recorded in §7 for Annex III point 4(a), Art. 26(7)/(11) (no ▼M1 marks) and Art. 86(1)–(3) (`AIA-CONS`, ES) and for candidates under Art. 5(1)(f) (`GL-PROHIB`, para 254); §2 and §3.2 updated, with precisions on 26(7), 26(11) and 86 taken from the text; Art. 6(2) and the chapter of Art. 86 stay ⚠️ TO VERIFY.
 - v0.3.1 (2026-12-29, B19 part 1): author verification of 2026-12-28 recorded in §7 for Art. 5(1)(f), 26(7), 26(11), 27(1)(a)–(f), 50(1) and Art. 113 (dates of Art. 5, the new Omnibus prohibitions, Art. 50 and Annex III) (`AIA-CONS`) and for ET art. 64.4.d; inline markers removed for these points; ET 64.4.d scope widened (retention of employment, profiling); coverage of candidates under Art. 5(1)(f), content of the new prohibitions, ►M1 marks on Art. 26(7)/(11) and the other §7 items stay ⚠️ TO VERIFY.
 - v0.3 (2026-12-26, T3.3): folder-02 lessons applied. Art. 4 worded as in `ai-act-classification.md` (unverified "softened" claim removed); Recital 26 limit added (key erasure ≠ anonymity; singling out; higher risk in HR); ET 64.4.d scope aligned with `dpia.md` and 64.5.f added for the oversight records. Kernel facts aligned with v0.6.0 as described in `dpia.md`: `find_pii` structural only, SDK does not screen locally, `approver_ref` not enforced, no retention floor or expiry. Claims that the kernel guarantees "no personal data in the chain", that a halt step exists, and that Art. 73 has deadline metrics are corrected; oversight link is `trace_id`.
 - v0.2 (2026-12-26, T3.2): sources checked claim by claim (§7); AI Act link points to the consolidated text (`AIA-CONS`); secondary sources replaced by primary ones (Cuatrecasas removed; Houthoff kept, labelled secondary, for the Art. 50 date); five `todo-verify` markers closed or converted to ⚠️ TO VERIFY; Art. 27(1) and Art. 50(1) wording corrected; Art. 10(2)(g) and Art. 25(1) criteria added.

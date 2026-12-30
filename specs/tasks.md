@@ -1,6 +1,6 @@
 # Tasks
 
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 
 One task per commit. Status: `done` · `in progress` · `pending`.
 
@@ -102,4 +102,5 @@ Work order — Sequential: finish folder 03 (T3.2 → T3.9), then folder 04 (T5.
 | B16 | Kernel weaknesses found in the DPIA review (T2.6); details tracked privately in the kernel repository. | pending |
 | B17 | DPIA (02) points left open in T2.7: NIS2 evidence retention period (depends on national transposition; Spain has no law in force); exact URL of the AEPD list PDF (aepd.es blocks direct access). | pending |
 | B18 | German variant of the HR case (BetrVG § 87(1) Nr. 6, § 95, § 90). | pending |
-| B19 | Author verification of the open AI Act/Charter/BOE points in folder 03 (list in hr-screening-agent.md §7). Part 1 (verified by the author on 2026-12-28): Art. 5(1)(f), 26(7), 26(11), 27(1)(a)–(f), 50(1), Art. 113 (dates) and ET art. 64.4.d; legal basis for candidate data recorded as the author's reasoning. Still open (part 2): Commission guidelines quote on candidates/recruitment (Art. 5(1)(f)) and PDF URL; Annex III point 4(a) and Art. 86(1) (snippet and URL); EU Charter Art. 7, 8, 15, 21, 47 (exact titles and URL, then `CFR` in references.md); AEPD employment guidance URL; ►M1 marks on Art. 26(7)/26(11) and Annex III point 4(a); content of the new Omnibus Art. 5 prohibitions. | pending |
+| B19 | Author verification of the open AI Act/Charter/BOE points in folder 03 (list in hr-screening-agent.md §7). Part 1 (verified by the author on 2026-12-28): Art. 5(1)(f), 26(7), 26(11), 27(1)(a)–(f), 50(1), Art. 113 (dates) and ET art. 64.4.d; legal basis for candidate data recorded as the author's reasoning. Part 2 (verified by the author on 2026-12-30): Annex III point 4(a), Art. 26(7)/26(11) (no ▼M1 marks), Art. 86(1)–(3) (`AIA-CONS`, ES); candidates under Art. 5(1)(f) per Commission guidelines para 254 (`GL-PROHIB`). Still open (part 3): EU Charter Art. 7, 8, 15, 21, 47 (exact titles and URL, then `CFR` in references.md); AEPD employment guidance (URL known, https://www.aepd.es/guias/la-proteccion-de-datos-en-las-relaciones-laborales.pdf, not yet read); chapter of Art. 86; Art. 6(2); content of the new Omnibus Art. 5 prohibitions. | pending |
+| B20 | Commission draft addendum to the prohibited-practices guidelines (public consultation until 8 January 2027): check after adoption whether it changes `GL-PROHIB` as cited in folder 03. | pending |

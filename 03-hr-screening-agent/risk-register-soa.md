@@ -1,10 +1,10 @@
 # AI risk register and Statement of Applicability — candidate screening with TalentFlow (deployer)
 
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 
 **Fictitious case:** the employer, TalentFlow, its system and the scenario are invented for illustration. No real company or data.
 
-**Status:** draft v0.1.1 · **Date of source check:** 2026-12-29 (legal references and their status taken from [`hr-screening-agent.md`](hr-screening-agent.md) v0.3.1 §7 and [`references.md`](../references.md); Annex A IDs and titles from [`iso42001-nist-mapping.md`](../01-auracomply/iso42001-nist-mapping.md) §5) · **Owner:** Wagner Campos
+**Status:** draft v0.1.2 · **Date of source check:** 2026-12-30 (legal references and their status taken from [`hr-screening-agent.md`](hr-screening-agent.md) v0.3.2 §7 and [`references.md`](../references.md); Annex A IDs and titles from [`iso42001-nist-mapping.md`](../01-auracomply/iso42001-nist-mapping.md) §5) · **Owner:** Wagner Campos
 **Nature of this document:** technical interpretation, not legal advice. It claims no certification and no compliance with any regulation or standard. Nothing here quotes ISO/IEC 42001: only control IDs and short paraphrased titles are used.
 
 All AI Act references are to the consolidated version of 27/07/2026 (`AIA-CONS`), as amended by Reg. (EU) 2026/1744 (`OMNIBUS`).
@@ -20,7 +20,7 @@ All AI Act references are to the consolidated version of 27/07/2026 (`AIA-CONS`)
 | Out of scope | Design, development and training of the system (TalentFlow's work as provider; covered through supplier management, A.10.3); any other HR use of the system or of its logs, for example evaluating recruiters' performance (not permitted by policy) |
 | Roles | **Employer = deployer.** **TalentFlow = provider.** The employer would become a provider if it put its name or trademark on the system, made a substantial modification that keeps it high-risk, or changed its intended purpose so that it becomes high-risk (Art. 25(1) ⚠️ TO VERIFY); avoiding this is risk R12 |
 | Interfaces | **ATS** (source of applications; holds the key that links pseudonymous references to people). **TalentFlow** (the AI system). **AuraComply** (evidence layer: seals decision, oversight, notice and incident events in a hash chain; it is not a management system and does not decide what to log) |
-| Classification | High-risk: Annex III point 4(a) ⚠️ TO VERIFY; Art. 6(3) derogation closed by profiling (`AIA-CONS`) — see [`hr-screening-agent.md`](hr-screening-agent.md) §2 |
+| Classification | High-risk: Annex III point 4(a) (`AIA-CONS`, verified by author on 2026-12-30); Art. 6(3) derogation closed by profiling (`AIA-CONS`) — see [`hr-screening-agent.md`](hr-screening-agent.md) §2 |
 | Timing | Annex III high-risk obligations apply from 2 December 2027 (Art. 113, point (c)(i), `AIA-CONS`). GDPR Art. 22 and 35 (`GDPR`) and ET art. 64.4.d (`ET`) apply now |
 
 **State of this draft:** written before go-live. Every applicable control is therefore *planned*; nothing is claimed as implemented.
@@ -45,7 +45,7 @@ All AI Act references are to the consolidated version of 27/07/2026 (`AIA-CONS`)
 |---|---|---|---|---|---|---|---|---|
 | R01 | Bias or discrimination in the ranking (training data or features disadvantage groups of candidates) | Candidates, especially protected groups | Provider: Art. 10(2)(f)–(g) ⚠️ TO VERIFY; deployer: Art. 26(4) ⚠️ TO VERIFY (`AIA-CONS`) | 2×3 = 6 high | Mitigate: request bias-examination results from TalentFlow per model version; check the employer's own input data; review outcomes in the impact assessment; reporting channel for concerns | A.10.3, A.7.2, A.7.4, A.5.4, A.6.2.6, A.3.3 | Head of Talent Acquisition | 1×3 = 3 medium |
 | R02 | Rubber-stamp oversight: recruiters approve shortlists without real review (automation bias) | Candidates; recruiters | Art. 14(4)(d) ⚠️ TO VERIFY; Art. 26(2) (`AIA-CONS`) | 3×3 = 9 high | Mitigate: named oversight roles with authority to override; training on automation bias; review of **aggregated** override rate and time to decision (not per person). **Compensating control until oversight metrics exist:** each month a second reviewer checks a random sample of shortlists; results are reported in aggregate and are not used to evaluate recruiters. Procedure and metrics: [`human-oversight-procedure.md`](human-oversight-procedure.md) | A.3.2, A.4.6, A.9.2, A.9.3 | Head of Talent Acquisition | 2×3 = 6 high — AuraComply records each review but cannot prove it was meaningful, and oversight metrics are not in the kernel yet ([`hr-screening-agent.md`](hr-screening-agent.md) §5). Go-live needs top-management approval (B.3), which does not replace GDPR Art. 36 prior consultation (`GDPR`; see B.3) |
-| R03 | Emotion inference enters the system (e.g. a video-interview feature is enabled) | Candidates | Art. 5(1)(f) (`AIA-CONS`); whether "workplace" covers candidates ⚠️ TO VERIFY | 2×3 = 6 high | Avoid: excluded in the contract and the requirements given to TalentFlow; prohibited in the AI policy; any new feature checked against intended use before deployment | A.2.2, A.6.2.2, A.9.4, A.6.2.5, A.10.2 | AI governance lead | 1×3 = 3 medium |
+| R03 | Emotion inference enters the system (e.g. a video-interview feature is enabled) | Candidates | Art. 5(1)(f) (`AIA-CONS`); "workplace" covers candidates during selection and recruitment according to the Commission guidelines (non-binding; authoritative interpretation: CJEU) (`GL-PROHIB`, section 7.2.2, para 254) | 2×3 = 6 high | Avoid: excluded in the contract and the requirements given to TalentFlow; prohibited in the AI policy; any new feature checked against intended use before deployment | A.2.2, A.6.2.2, A.9.4, A.6.2.5, A.10.2 | AI governance lead | 1×3 = 3 medium |
 | R04 | Candidates not informed that they are subject to the system, or not told they are chatting with an AI system | Candidates | Art. 26(11); Art. 50(1) (`AIA-CONS`) | 2×2 = 4 medium | Mitigate: candidate notice in the application flow; AI disclosure in the chat; notice versions sealed | A.8.2, A.8.5 | Head of Talent Acquisition | 1×2 = 2 low |
 | R05 | Workers' representatives and affected workers not informed before use | Works council; recruiters and other staff | Art. 26(7) (`AIA-CONS`); ET art. 64.4.d for the screening system, 64.5.f for the recruiter oversight records — author's reading, confirm with Legal (`ET`) | 2×2 = 4 medium | Mitigate: dated information to the works council before go-live; notice to staff; notice sealed so the date is provable | A.8.5, A.2.3, A.3.2 | Labour relations manager | 1×2 = 2 low |
 | R06 | Provider instructions for use are insufficient (oversight measures, log interpretation, limits) | Recruiters; candidates | Art. 13 ⚠️ TO VERIFY; Art. 26(1) ⚠️ TO VERIFY (`AIA-CONS`) | 2×2 = 4 medium | Mitigate: instructions required in the contract and reviewed before go-live and for each new version | A.10.3, A.6.2.7, A.8.2, A.9.4, A.6.2.5 | Procurement / vendor manager | 1×2 = 2 low |
@@ -191,11 +191,13 @@ Annex A has no line for agents that act through tools. These are the organisatio
 - `AIA-CONS` — Regulation (EU) 2024/1689 (AI Act), consolidated version of 27/07/2026. Status of each article as in [`hr-screening-agent.md`](hr-screening-agent.md) §7.
 - `OMNIBUS` — Regulation (EU) 2026/1744.
 - `GDPR` — Regulation (EU) 2016/679, Art. 22, 35; `GDPR-R26` — Recital 26 (⚠️ TO VERIFY against EUR-Lex).
+- `GL-PROHIB` — Commission guidelines on prohibited AI practices (ES), section 7.2.2, para 254 (non-binding).
 - `ET` — Estatuto de los Trabajadores, art. 64.4.d, 64.5.f.
-- Related project docs: [`hr-screening-agent.md`](hr-screening-agent.md) v0.3.1; [`iso42001-nist-mapping.md`](../01-auracomply/iso42001-nist-mapping.md) §5 and §7 (kernel v0.6.0, commit `1c6c37b`).
+- Related project docs: [`hr-screening-agent.md`](hr-screening-agent.md) v0.3.2; [`iso42001-nist-mapping.md`](../01-auracomply/iso42001-nist-mapping.md) §5 and §7 (kernel v0.6.0, commit `1c6c37b`).
 
 ## Change log
 
+- v0.1.2 (2026-12-30, B19 part 2): Annex III point 4(a) marked as verified by the author on 2026-12-30 (`AIA-CONS`); R03 cites `GL-PROHIB` (para 254) for coverage of candidates under Art. 5(1)(f).
 - v0.1.1 (2026-12-29, B19 part 1): R03, R04, R05, A.8.2 and A.8.5 cite Art. 5(1)(f), 26(7), 26(11) and 50(1) as verified by the author on 2026-12-28 (`AIA-CONS`); coverage of candidates under Art. 5(1)(f) stays ⚠️ TO VERIFY.
 - 2026-12-26 (T3.8): R02, A.9.2, A.9.3, ORG.2 and ORG.3 link to [`human-oversight-procedure.md`](human-oversight-procedure.md).
 - 2026-12-26 (T3.7): A.7.2–A.7.6 link to [`datasheet.md`](datasheet.md).

@@ -1,13 +1,13 @@
 # Impact assessment — DPIA and voluntary FRIA for candidate screening with TalentFlow
 
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 
 **Fictitious case:** the employer, TalentFlow, its system and the scenario are invented for illustration. No real company or data.
 
-**Status:** draft v0.1.1 · **Date of source check:** 2026-12-29 (legal references and their status taken from [`hr-screening-agent.md`](hr-screening-agent.md) v0.3.1 §7, [`dpia.md`](../02-energy-use-case/dpia.md) v0.5 and [`references.md`](../references.md)) · **Owner:** Wagner Campos
+**Status:** draft v0.1.2 · **Date of source check:** 2026-12-30 (legal references and their status taken from [`hr-screening-agent.md`](hr-screening-agent.md) v0.3.2 §7, [`dpia.md`](../02-energy-use-case/dpia.md) v0.5 and [`references.md`](../references.md)) · **Owner:** Wagner Campos
 **Nature of this document:** technical interpretation, not legal advice. A DPIA is the controller's (the employer's) responsibility, with its DPO's advice (GDPR Art. 35(2), `GDPR`). It claims no compliance with any regulation.
 
-**System:** TalentFlow's agentic recruiting assistant, used by a large employer in Spain to score and rank candidates; a recruiter reviews every shortlist; events are sealed in AuraComply — see [`hr-screening-agent.md`](hr-screening-agent.md) §1 and §4. AI Act class: high-risk, Annex III point 4(a) ⚠️ TO VERIFY. Risks and controls: [`risk-register-soa.md`](risk-register-soa.md) v0.1.1 (risk IDs R01–R13). Method and structure follow [`dpia.md`](../02-energy-use-case/dpia.md).
+**System:** TalentFlow's agentic recruiting assistant, used by a large employer in Spain to score and rank candidates; a recruiter reviews every shortlist; events are sealed in AuraComply — see [`hr-screening-agent.md`](hr-screening-agent.md) §1 and §4. AI Act class: high-risk, Annex III point 4(a) (`AIA-CONS`, verified by author on 2026-12-30). Risks and controls: [`risk-register-soa.md`](risk-register-soa.md) v0.1.2 (risk IDs R01–R13). Method and structure follow [`dpia.md`](../02-energy-use-case/dpia.md).
 
 All AI Act references are to the consolidated version of 27/07/2026 (`AIA-CONS`), as amended by Reg. (EU) 2026/1744 (`OMNIBUS`).
 
@@ -87,9 +87,9 @@ The list is based on WP248 and complements it; it is not exhaustive; a DPIA is n
 - **Not used for other purposes:** candidate scores are not reused for other HR decisions, and recruiter records are not used to evaluate recruiters' performance (policy; `risk-register-soa.md` Part A). Oversight metrics, once available, are **aggregated**, not per person.
 - **GDPR Art. 22 safeguards** (`GDPR`). The design keeps decisions from being solely automated: no rejection without a recruiter decision, and the recruiter can change or reject the shortlist (R10). If any decision were solely automated and allowed under Art. 22(2)(a) or (c), Art. 22(3) requires at least the right to obtain human intervention, to express one's point of view and to contest the decision; the employer provides these routes anyway (§5.5). Whether a ranking is a "decision" when a human approves it is escalated to Legal ([`hr-screening-agent.md`](hr-screening-agent.md) §6).
 - **Data subject rights** (`GDPR`):
-  - Information (Art. 13, 14): the candidate notice explains the use of the system (also Art. 26(11), `AIA-CONS`; R04).
+  - Information (Art. 13, 14): the candidate notice explains the use of the system (also Art. 26(11), `AIA-CONS`; R04). Art. 26(11) applies without prejudice to Art. 50: the AI disclosure in the chat (Art. 50(1), provider's design duty) is a separate duty that adds to the notice.
   - Access (Art. 15) and erasure (Art. 17): erase the key in the ATS, not the chain; include the client-side SDK buffer in the erasure procedure (R09).
-  - Explanation of an individual decision (Art. 86(1) ⚠️ TO VERIFY): the sealed decision and oversight events are the record the explanation is built from, not the explanation itself.
+  - Explanation of an individual decision (Art. 86(1), `AIA-CONS`): the right applies when the person considers that the decision has an adverse effect on their health, safety or fundamental rights; not where Union or national law provides exceptions or restrictions (86(2)); and only to the extent it is not otherwise provided for under Union law (86(3)). The sealed decision and oversight events are the record the explanation is built from, not the explanation itself.
 
 ---
 
@@ -99,7 +99,7 @@ Structured on the elements listed in Art. 27(1)(a)–(f) (`AIA-CONS`, verified b
 
 ### 5.1 Process and intended purpose
 
-Screening and ranking of applications for each vacancy, followed by a recruiter decision, interview scheduling and status messages ([`hr-screening-agent.md`](hr-screening-agent.md) §1). Used only for this purpose; no emotion inference (Art. 5(1)(f), `AIA-CONS`; R03).
+Screening and ranking of applications for each vacancy, followed by a recruiter decision, interview scheduling and status messages ([`hr-screening-agent.md`](hr-screening-agent.md) §1). Used only for this purpose; no emotion inference (Art. 5(1)(f), `AIA-CONS`; it covers candidates during recruitment according to the Commission guidelines (non-binding; authoritative interpretation: CJEU) (`GL-PROHIB`, section 7.2.2, para 254); R03).
 
 ### 5.2 Period and frequency of use
 
@@ -159,7 +159,7 @@ Ratings, treatments, controls and owners are in [`risk-register-soa.md`](risk-re
 ## 7. Consultation and residual risk
 
 - **DPO (Art. 35(2), `GDPR`):** advice to be sought on this draft, in particular on the legal basis for candidate data, R02 and Art. 36.
-- **Works council (`ET`):** information on the parameters, rules and instructions of the screening system under ET art. 64.4.d; for the recruiter oversight records, the closest provision is art. 64.5.f (prior report on systems of work organisation and control). Author's reading, as in [`hr-screening-agent.md`](hr-screening-agent.md) §2; confirm with Legal. Also Art. 26(7) (`AIA-CONS`).
+- **Works council (`ET`):** information on the parameters, rules and instructions of the screening system under ET art. 64.4.d; for the recruiter oversight records, the closest provision is art. 64.5.f (prior report on systems of work organisation and control). Author's reading, as in [`hr-screening-agent.md`](hr-screening-agent.md) §2; confirm with Legal. Also Art. 26(7) (`AIA-CONS`), which provides that the information is given, where applicable, in accordance with Union and national rules and procedures and practice on informing workers.
 - **Views of data subjects (Art. 35(9), `GDPR`):** where appropriate, seek candidates' views, for example by testing the candidate notice and the complaints route.
 - **Residual risk:** medium overall, with **R02 high** until oversight metrics exist (register B.3).
 - **Art. 36 prior consultation:** needed when the DPIA shows a high risk that the controller's measures do not reduce (as in `dpia.md`). Under B.3, R02 needs top-management approval for go-live; **that approval does not replace Art. 36.** If the DPO finds that R02 stays high after the compensating control, the employer consults the supervisory authority before go-live. Author's reading; confirm with Legal.
@@ -180,13 +180,15 @@ Ratings, treatments, controls and owners are in [`risk-register-soa.md`](risk-re
 - `GDPR` — Regulation (EU) 2016/679, Art. 6, 13, 14, 15, 17, 22, 28, 35, 36, 88; `GDPR-R26` — Recital 26 (⚠️ TO VERIFY against EUR-Lex).
 - `WP248` — Article 29 Working Party, Guidelines on DPIA (WP248 rev.01), endorsed by the EDPB.
 - `AEPD-LIST` — AEPD list of processing requiring a DPIA (Art. 35(4)); criteria 3, 8, 9, 10 checked; others ⚠️ TO VERIFY.
-- `AIA-CONS` — Regulation (EU) 2024/1689 (AI Act), consolidated version of 27/07/2026: Art. 5(1)(f), 14(4)(e), 26(2), 26(6), 26(7), 26(11), 27(1) scope and (a)–(f), 27(4), 73 as checked; other articles' status as in [`hr-screening-agent.md`](hr-screening-agent.md) §7. `OMNIBUS` — Regulation (EU) 2026/1744.
+- `AIA-CONS` — Regulation (EU) 2024/1689 (AI Act), consolidated version of 27/07/2026: Art. 5(1)(f), 14(4)(e), 26(2), 26(6), 26(7), 26(11), 27(1) scope and (a)–(f), 27(4), 73, 86(1)–(3) and Annex III point 4(a) as checked; other articles' status as in [`hr-screening-agent.md`](hr-screening-agent.md) §7. `OMNIBUS` — Regulation (EU) 2026/1744.
+- `GL-PROHIB` — Commission guidelines on prohibited AI practices (ES), section 7.2.2, para 254 (non-binding).
 - `ET` — Estatuto de los Trabajadores, art. 64.4.d, 64.5.f. `LOPDGDD` — Ley Orgánica 3/2018, art. 87.
 - EU Charter of Fundamental Rights — not in `references.md` ⚠️ TO VERIFY.
-- Related project docs: [`hr-screening-agent.md`](hr-screening-agent.md) v0.3.1; [`risk-register-soa.md`](risk-register-soa.md) v0.1.1; [`dpia.md`](../02-energy-use-case/dpia.md) v0.5 (structure and method).
+- Related project docs: [`hr-screening-agent.md`](hr-screening-agent.md) v0.3.2; [`risk-register-soa.md`](risk-register-soa.md) v0.1.2; [`dpia.md`](../02-energy-use-case/dpia.md) v0.5 (structure and method).
 
 ## Change log
 
+- v0.1.2 (2026-12-30, B19 part 2): Annex III point 4(a) and Art. 86(1)–(3) marked as verified by the author on 2026-12-30 (`AIA-CONS`); precisions on Art. 26(7), 26(11) and 86 taken from the text; coverage of candidates under Art. 5(1)(f) cited to `GL-PROHIB`; AEPD guidance and Charter articles still open.
 - v0.1.1 (2026-12-29, B19 part 1): Art. 5(1)(f), 26(7), 26(11) and 27(1)(a)–(f) marked as verified by the author on 2026-12-28 (`AIA-CONS`); legal basis for candidate data recorded as the author's reasoning, to confirm with Legal (AEPD guidance URL ⚠️ TO VERIFY); Charter articles still open.
 - 2026-12-26 (T3.8): R07 row adds cover letters to the fields removed before the model, as in the register and the policy.
 - v0.1 (2026-12-26, T3.5): first draft — DPIA screening (Art. 35(3), WP248, AEPD list), description, necessity and proportionality, voluntary FRIA (Art. 27(1) scope, Art. 27(4) link), risks linked to R01–R13, consultation and Art. 36.
