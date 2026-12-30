@@ -4,10 +4,10 @@ Last updated: 2026-12-30
 
 **Fictitious case:** the employer, TalentFlow, its system and the scenario are invented for illustration. No real company or data.
 
-**Status:** draft v0.1.2 · **Date of source check:** 2026-12-30 (legal references and their status taken from [`hr-screening-agent.md`](hr-screening-agent.md) v0.3.2 §7, [`dpia.md`](../02-energy-use-case/dpia.md) v0.5 and [`references.md`](../references.md)) · **Owner:** Wagner Campos
+**Status:** draft v0.1.3 · **Date of source check:** 2026-12-30 (legal references and their status taken from [`hr-screening-agent.md`](hr-screening-agent.md) v0.3.2 §7, [`dpia.md`](../02-energy-use-case/dpia.md) v0.5 and [`references.md`](../references.md)) · **Owner:** Wagner Campos
 **Nature of this document:** technical interpretation, not legal advice. A DPIA is the controller's (the employer's) responsibility, with its DPO's advice (GDPR Art. 35(2), `GDPR`). It claims no compliance with any regulation.
 
-**System:** TalentFlow's agentic recruiting assistant, used by a large employer in Spain to score and rank candidates; a recruiter reviews every shortlist; events are sealed in AuraComply — see [`hr-screening-agent.md`](hr-screening-agent.md) §1 and §4. AI Act class: high-risk, Annex III point 4(a) (`AIA-CONS`, verified by author on 2026-12-30). Risks and controls: [`risk-register-soa.md`](risk-register-soa.md) v0.1.2 (risk IDs R01–R13). Method and structure follow [`dpia.md`](../02-energy-use-case/dpia.md).
+**System:** TalentFlow's agentic recruiting assistant, used by a large employer in Spain to score and rank candidates; a recruiter reviews every shortlist; events are sealed in AuraComply — see [`hr-screening-agent.md`](hr-screening-agent.md) §1 and §4. AI Act class: high-risk, Annex III point 4(a) (`AIA-CONS`, verified by author on 2026-12-30). Risks and controls: [`risk-register-soa.md`](risk-register-soa.md) v0.1.3 (risk IDs R01–R13). Method and structure follow [`dpia.md`](../02-energy-use-case/dpia.md).
 
 All AI Act references are to the consolidated version of 27/07/2026 (`AIA-CONS`), as amended by Reg. (EU) 2026/1744 (`OMNIBUS`).
 
@@ -88,14 +88,14 @@ The list is based on WP248 and complements it; it is not exhaustive; a DPIA is n
 - **GDPR Art. 22 safeguards** (`GDPR`). The design keeps decisions from being solely automated: no rejection without a recruiter decision, and the recruiter can change or reject the shortlist (R10). If any decision were solely automated and allowed under Art. 22(2)(a) or (c), Art. 22(3) requires at least the right to obtain human intervention, to express one's point of view and to contest the decision; the employer provides these routes anyway (§5.5). Whether a ranking is a "decision" when a human approves it is escalated to Legal ([`hr-screening-agent.md`](hr-screening-agent.md) §6).
 - **Data subject rights** (`GDPR`):
   - Information (Art. 13, 14): the candidate notice explains the use of the system (also Art. 26(11), `AIA-CONS`; R04). Art. 26(11) applies without prejudice to Art. 50: the AI disclosure in the chat (Art. 50(1), provider's design duty) is a separate duty that adds to the notice.
-  - Access (Art. 15) and erasure (Art. 17): erase the key in the ATS, not the chain; include the client-side SDK buffer in the erasure procedure (R09).
+  - Access (Art. 15) and erasure (Art. 17): Charter Art. 8(2) also gives everyone the right of access to data collected about them and to have it rectified (`CFR`). Erase the key in the ATS, not the chain; include the client-side SDK buffer in the erasure procedure (R09).
   - Explanation of an individual decision (Art. 86(1), `AIA-CONS`): the right applies when the person considers that the decision has an adverse effect on their health, safety or fundamental rights; not where Union or national law provides exceptions or restrictions (86(2)); and only to the extent it is not otherwise provided for under Union law (86(3)). The sealed decision and oversight events are the record the explanation is built from, not the explanation itself.
 
 ---
 
 ## 5. Fundamental rights impact assessment (voluntary)
 
-Structured on the elements listed in Art. 27(1)(a)–(f) (`AIA-CONS`, verified by author on 2026-12-28). Fundamental rights are named as in the EU Charter of Fundamental Rights ⚠️ TO VERIFY (the Charter is not yet in `references.md`; article numbers not given).
+Structured on the elements listed in Art. 27(1)(a)–(f) (`AIA-CONS`, verified by author on 2026-12-28). Fundamental rights are named by their article and official Spanish title in the Charter of Fundamental Rights of the European Union (`CFR`, verified by author on 2026-12-30), with an English gloss.
 
 ### 5.1 Process and intended purpose
 
@@ -115,11 +115,13 @@ Assumption for the fictitious case: used for every vacancy from go-live, continu
 
 | Right | Risk of harm | Register |
 |---|---|---|
-| Non-discrimination and equality | Biased ranking disadvantages groups of candidates; proxies in CVs (career breaks, postcodes, photos) | R01, R07, R11 |
-| Protection of personal data and private life | Personal data in the logs; re-identification after key erasure; special categories in CVs | R09, R07 |
-| Access to work (freedom to choose an occupation, right to engage in work) | A low rank keeps a candidate out of the process without a real human assessment | R02, R10, R11 |
-| Effective remedy | The candidate does not know the system was used, cannot get an explanation, or cannot contest the result | R04, R10, R13 |
-| Information and consultation of workers | Works council and staff not informed before use | R05 |
+| Art. 21 «No discriminación» (non-discrimination) | Biased ranking disadvantages groups of candidates; proxies in CVs (career breaks, postcodes, photos). Art. 21(1) lists among the grounds sex, ethnic or social origin, language, disability and age: age 50+ was examined, disability and origin were not ([`datasheet.md`](datasheet.md) 1.5, C4). The failed parsing of foreign qualifications (82 %, [`datasheet.md`](datasheet.md) 2.3) relates to the ground "language": possible indirect discrimination (author's reading) | R01, R07, R11 |
+| Art. 7 «Respeto de la vida privada y familiar» (respect for private and family life); Art. 8 «Protección de datos de carácter personal» (protection of personal data) | Personal data in the logs; re-identification after key erasure; special categories in CVs | R09, R07 |
+| Art. 15 «Libertad profesional y derecho a trabajar» (freedom to choose an occupation and right to work) | Art. 15(1), right to work: access to employment is the right affected by screening. A low rank keeps a candidate out of the process without a real human assessment | R02, R10, R11 |
+| Art. 47 «Derecho a la tutela judicial efectiva y a un juez imparcial» (effective remedy and fair trial) | The candidate does not know the system was used, cannot get an explanation, or cannot contest the result | R04, R10, R13 |
+| Art. 27 «Derecho a la información y consulta de los trabajadores en la empresa» (workers' right to information and consultation within the undertaking); ET art. 64.4.d (`ET`); AI Act Art. 26(7) (`AIA-CONS`) | Works council and staff not informed before use | R05 |
+
+**Nationality (Art. 21(2), `CFR`):** Art. 21(2) prohibits discrimination on grounds of nationality within the scope of application of the Treaties, so it mainly protects EU citizens. For the non-EU group in the bias examination ([`datasheet.md`](datasheet.md) 1.5), the more direct ground may be ethnic or social origin under Art. 21(1). Author's reading; confirm with Legal.
 
 ### 5.5 Human oversight
 
@@ -127,7 +129,7 @@ Recruiters with the competence and authority to override (Art. 26(2), `AIA-CONS`
 
 ### 5.6 Measures if the risks materialise
 
-- **Complaints:** a channel for candidates to ask for human review, give their view and contest a result; a channel for recruiters and others to raise concerns (A.3.3, A.8.3).
+- **Complaints:** a channel for candidates to ask for human review, give their view and contest a result (Charter Art. 47, `CFR`; Art. 86, `AIA-CONS`; [`ai-policy.md`](ai-policy.md) P-15); a channel for recruiters and others to raise concerns (A.3.3, A.8.3).
 - **Internal governance:** risk owners and acceptance rules as in `risk-register-soa.md` B.3; the AI governance lead can suspend use; the system can be stopped (Art. 14(4)(e), `AIA-CONS`; ORG.3).
 - **Incidents:** serious incidents handled under the incident procedure (Art. 26(5) ⚠️ TO VERIFY; Art. 73, `AIA-CONS`; R13).
 - **Correction:** affected candidates re-assessed by a recruiter without the ranking.
@@ -136,7 +138,7 @@ Recruiters with the competence and authority to override (Art. 26(2), `AIA-CONS`
 
 ## 6. Risks and measures (Art. 35(7)(c)–(d))
 
-Ratings, treatments, controls and owners are in [`risk-register-soa.md`](risk-register-soa.md) Part B; this table adds only the data-protection and fundamental-rights view, and the residual ratings are the register's.
+Ratings, treatments, controls and owners are in [`risk-register-soa.md`](risk-register-soa.md) Part B; this table adds only the data-protection and fundamental-rights view, and the residual ratings are the register's. Rights are named in short; their Charter articles are in §5.4 (non-discrimination: Art. 21; private life: Art. 7; data protection: Art. 8; access to work: Art. 15; effective remedy: Art. 47; information and consultation of workers: Art. 27; `CFR`).
 
 | Risk | Rights affected | Main measures (detail in the register) | Residual (B.3) |
 |---|---|---|---|
@@ -162,7 +164,7 @@ Ratings, treatments, controls and owners are in [`risk-register-soa.md`](risk-re
 - **Works council (`ET`):** information on the parameters, rules and instructions of the screening system under ET art. 64.4.d; for the recruiter oversight records, the closest provision is art. 64.5.f (prior report on systems of work organisation and control). Author's reading, as in [`hr-screening-agent.md`](hr-screening-agent.md) §2; confirm with Legal. Also Art. 26(7) (`AIA-CONS`), which provides that the information is given, where applicable, in accordance with Union and national rules and procedures and practice on informing workers.
 - **Views of data subjects (Art. 35(9), `GDPR`):** where appropriate, seek candidates' views, for example by testing the candidate notice and the complaints route.
 - **Residual risk:** medium overall, with **R02 high** until oversight metrics exist (register B.3).
-- **Art. 36 prior consultation:** needed when the DPIA shows a high risk that the controller's measures do not reduce (as in `dpia.md`). Under B.3, R02 needs top-management approval for go-live; **that approval does not replace Art. 36.** If the DPO finds that R02 stays high after the compensating control, the employer consults the supervisory authority before go-live. Author's reading; confirm with Legal.
+- **Art. 36 prior consultation:** needed when the DPIA shows a high risk that the controller's measures do not reduce (as in `dpia.md`). Under B.3, R02 needs top-management approval for go-live; **that approval does not replace Art. 36.** If the DPO finds that R02 stays high after the compensating control, the employer consults the supervisory authority before go-live. Author's reading; confirm with Legal. Charter Art. 8(3) (compliance with data-protection rules is subject to control by an independent authority, `CFR`) is the basis for this point.
 
 ---
 
@@ -183,11 +185,12 @@ Ratings, treatments, controls and owners are in [`risk-register-soa.md`](risk-re
 - `AIA-CONS` — Regulation (EU) 2024/1689 (AI Act), consolidated version of 27/07/2026: Art. 5(1)(f), 14(4)(e), 26(2), 26(6), 26(7), 26(11), 27(1) scope and (a)–(f), 27(4), 73, 86(1)–(3) and Annex III point 4(a) as checked; other articles' status as in [`hr-screening-agent.md`](hr-screening-agent.md) §7. `OMNIBUS` — Regulation (EU) 2026/1744.
 - `GL-PROHIB` — Commission guidelines on prohibited AI practices (ES), section 7.2.2, para 254 (non-binding).
 - `ET` — Estatuto de los Trabajadores, art. 64.4.d, 64.5.f. `LOPDGDD` — Ley Orgánica 3/2018, art. 87.
-- EU Charter of Fundamental Rights — not in `references.md` ⚠️ TO VERIFY.
-- Related project docs: [`hr-screening-agent.md`](hr-screening-agent.md) v0.3.2; [`risk-register-soa.md`](risk-register-soa.md) v0.1.2; [`dpia.md`](../02-energy-use-case/dpia.md) v0.5 (structure and method).
+- `CFR` — Charter of Fundamental Rights of the European Union (ES), Art. 7, 8, 15, 21, 27, 47 (verified by author on 2026-12-30).
+- Related project docs: [`hr-screening-agent.md`](hr-screening-agent.md) v0.3.2; [`risk-register-soa.md`](risk-register-soa.md) v0.1.3; [`datasheet.md`](datasheet.md) v0.1.1; [`dpia.md`](../02-energy-use-case/dpia.md) v0.5 (structure and method).
 
 ## Change log
 
+- v0.1.3 (2026-12-30, B19 part 3): FRIA rights numbered with their Charter articles and official Spanish titles (Art. 7, 8, 15, 21, 27, 47; `CFR`, verified by author on 2026-12-30); Art. 21(1) grounds linked to the bias examination and the parsing test, Art. 21(2) nationality as author's reading, Art. 8(2) and 8(3), Art. 15(1) and Art. 47 added; Art. 27 cited with ET art. 64.4.d and AI Act Art. 26(7) for information and consultation of workers.
 - v0.1.2 (2026-12-30, B19 part 2): Annex III point 4(a) and Art. 86(1)–(3) marked as verified by the author on 2026-12-30 (`AIA-CONS`); precisions on Art. 26(7), 26(11) and 86 taken from the text; coverage of candidates under Art. 5(1)(f) cited to `GL-PROHIB`; AEPD guidance and Charter articles still open.
 - v0.1.1 (2026-12-29, B19 part 1): Art. 5(1)(f), 26(7), 26(11) and 27(1)(a)–(f) marked as verified by the author on 2026-12-28 (`AIA-CONS`); legal basis for candidate data recorded as the author's reasoning, to confirm with Legal (AEPD guidance URL ⚠️ TO VERIFY); Charter articles still open.
 - 2026-12-26 (T3.8): R07 row adds cover letters to the fields removed before the model, as in the register and the policy.

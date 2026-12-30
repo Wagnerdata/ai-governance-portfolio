@@ -4,7 +4,7 @@ Last updated: 2026-12-30
 
 **Fictitious case:** the employer, TalentFlow, its system and the scenario are invented for illustration. No real company or data.
 
-**Status:** draft v0.1.2, not yet approved · **Owner:** Wagner Campos
+**Status:** draft v0.1.3, not yet approved · **Owner:** Wagner Campos
 **Nature of this document:** technical interpretation, not legal advice. It claims no compliance with any regulation or standard.
 
 Background: [`hr-screening-agent.md`](hr-screening-agent.md) v0.3.1 (legal analysis), [`risk-register-soa.md`](risk-register-soa.md) v0.1.1 (risks R01–R13, controls), [`impact-assessment.md`](impact-assessment.md) v0.1.1 (DPIA and voluntary FRIA). All AI Act references are to the consolidated version of 27/07/2026 (`AIA-CONS`).
@@ -124,7 +124,7 @@ One row per rule. Legal references and their status are as in [`hr-screening-age
 | P-12 | Art. 26(11); Art. 50(1) (`AIA-CONS`); GDPR Art. 13, 14 (`GDPR`) | A.8.2 | R04 |
 | P-13 | Art. 26(7) (`AIA-CONS`); ET art. 64.4.d for the screening system, 64.5.f for the recruiter oversight records — author's reading, confirm with Legal (`ET`) | A.8.5 | R05 |
 | P-14 | GDPR Art. 35, 36 (`GDPR`); Art. 26(9) ⚠️ TO VERIFY (`AIA-CONS`) | A.5.2, A.5.3 | R02, R09, R10 |
-| P-15 | GDPR Art. 22 (`GDPR`); Art. 86(1) (`AIA-CONS`; subsidiary right, 86(3)) | A.8.3, A.3.3 | R10 |
+| P-15 | GDPR Art. 22 (`GDPR`); Art. 86(1) (`AIA-CONS`; subsidiary right, 86(3)); Charter Art. 47 (`CFR`) | A.8.3, A.3.3 | R10 |
 | P-16 | Art. 26(4) ⚠️ TO VERIFY (`AIA-CONS`); cover letters: as P-06 | A.7.4, A.7.6 | R07, R09 |
 | P-17 | Art. 26(6) (`AIA-CONS`) | A.6.2.8 | R08 |
 | P-18 | GDPR Art. 17 (`GDPR`); Recital 26 (`GDPR-R26`, ⚠️ TO VERIFY against EUR-Lex); anonymity after key erasure ⚠️ TO VERIFY per deployment | A.6.2.8 | R09 |
@@ -136,13 +136,15 @@ One row per rule. Legal references and their status are as in [`hr-screening-age
 ## Sources (IDs from `references.md`)
 
 - `AIA-CONS` — Regulation (EU) 2024/1689 (AI Act), consolidated version of 27/07/2026. Status of each article as in [`hr-screening-agent.md`](hr-screening-agent.md) §7.
+- `CFR` — Charter of Fundamental Rights of the European Union (ES), Art. 47 (verified by author on 2026-12-30).
 - `GDPR` — Regulation (EU) 2016/679, Art. 13, 14, 17, 22, 35, 36; `GDPR-R26` — Recital 26 (⚠️ TO VERIFY against EUR-Lex).
 - `GL-PROHIB` — Commission guidelines on prohibited AI practices (ES), section 7.2.2, para 254 (non-binding).
 - `ET` — Estatuto de los Trabajadores, art. 64.4.d, 64.5.f.
-- Related project docs: [`hr-screening-agent.md`](hr-screening-agent.md) v0.3.2; [`risk-register-soa.md`](risk-register-soa.md) v0.1.2; [`impact-assessment.md`](impact-assessment.md) v0.1.2.
+- Related project docs: [`hr-screening-agent.md`](hr-screening-agent.md) v0.3.2; [`risk-register-soa.md`](risk-register-soa.md) v0.1.3; [`impact-assessment.md`](impact-assessment.md) v0.1.3.
 
 ## Change log
 
+- v0.1.3 (2026-12-30, B19 part 3): Traceability annex — P-15 cites Charter Art. 47 (`CFR`, verified by author on 2026-12-30) together with AI Act Art. 86.
 - v0.1.2 (2026-12-30, B19 part 2): Traceability annex — P-03 cites `GL-PROHIB` (para 254) for coverage of candidates; P-15 cites Art. 86(1) as verified by the author on 2026-12-30 (`AIA-CONS`).
 - v0.1.1 (2026-12-29, B19 part 1): Traceability annex — P-03, P-12 and P-13 cite Art. 5(1)(f), 26(7), 26(11) and 50(1) as verified by the author on 2026-12-28 (`AIA-CONS`); coverage of candidates stays ⚠️ TO VERIFY.
 - v0.1 (2026-12-26, T3.6): first draft — scope, roles, 22 rules (staff tables: ID, rule, owner); Traceability annex with one row per rule (legal reference and status, SoA control, risk); breaches and exceptions; approval and review.
